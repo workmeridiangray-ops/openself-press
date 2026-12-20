@@ -42,7 +42,25 @@ function build(brand: string, path: string, title: string, description: string, 
   };
 }
 
-export default async function Page({params}:{params:Promise<{slug?:string[]}>}){const {slug=[]}=await params;return <Platform initialPath={'/'+slug.join('/')}/>}
+// Blog data for the first render, so posts are in the page itself instead of appearing after a browser request.
+async function blogData(slug: string[]): Promise<{posts?: any[]; post?: any} | undefined> {
+  if (slug[0] !== 'blog') return undefined;
+  try {
+    if (slug.length === 1) {
+      const rows = (await db().prepare("SELECT id,status,data FROM records WHERE kind='Blog' AND status='Published' ORDER BY created DESC LIMIT 48").all<any>()).results;
+      return { posts: rows.map((r: any) => { const { body, ...d } = JSON.parse(r.data); return { id: r.id, status: r.status, ...d }; }) };
+    }
+    if (slug.length === 2) {
+      let s = slug[1];
+      try { s = decodeURIComponent(s); } catch {}
+      const row = await db().prepare("SELECT id,status,data FROM records WHERE kind='Blog' AND status='Published' AND json_extract(data,'$.slug')=?").bind(s).first<any>();
+      if (row) return { post: { id: row.id, status: row.status, ...JSON.parse(row.data) } };
+    }
+  } catch {}
+  return undefined;
+}
+
+export default async function Page({params}:{params:Promise<{slug?:string[]}>}){const {slug=[]}=await params;const initialBlog=await blogData(slug);return <Platform initialPath={'/'+slug.join('/')} initialBlog={initialBlog}/>}
 
 export async function generateMetadata({params}:{params:Promise<{slug?:string[]}>}): Promise<Metadata> {
   const {slug = []} = await params;
@@ -55,7 +73,7 @@ export async function generateMetadata({params}:{params:Promise<{slug?:string[]}
   // A blog post: use its own title and excerpt.
   if (slug[0] === 'blog' && slug[1] && slug.length === 2) {
     try {
-      const row = await db().prepare("SELECT data FROM records WHERE kind='Blog' AND status='Published' AND json_extract(data,'$.slug')=?").bind(slug[1]).first<any>();
+      const row = await db().prepare("SELECT data FROM records WHERE kind='Blog' AND status='Published' AND json_extract(data,'$.slug')=?").bind(decodeURIComponent(slug[1])).first<any>();
       if (row) {
         const d = JSON.parse(row.data);
         if (d.title) return build(brand, path, clip(d.title, 90), clip(d.excerpt, 160) || PAGES['/blog'][1], 'article', d.publishedAt);
@@ -83,7 +101,7 @@ export async function generateMetadata({params}:{params:Promise<{slug?:string[]}
   }
 
   const page = PAGES[path];
-  if (page) return build(brand, path, page[0], page[1]);
+  if (page) return build(brand, path === '/faq' ? '/help' : path, page[0], page[1]);
 
   return build(brand, path, brand + ' | Independent publishing', HOME_DESCRIPTION);
 }

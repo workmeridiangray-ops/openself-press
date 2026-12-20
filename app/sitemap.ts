@@ -2,7 +2,7 @@ import type {MetadataRoute} from 'next';
 import {db} from '../lib/server';
 
 const SITE = 'https://openshelfpress.com';
-const staticPaths = ['/', '/bookstore', '/free-publishing', '/publish', '/services', '/about', '/contact', '/calculator', '/plans', '/faq', '/blog', '/privacy', '/terms', '/shipping', '/returns'];
+const staticPaths = ['/', '/bookstore', '/free-publishing', '/publish', '/services', '/about', '/contact', '/calculator', '/plans', '/help', '/blog', '/privacy', '/terms', '/shipping', '/returns'];
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const now = new Date();
