@@ -61,6 +61,8 @@ export function BlogIndex(){
     </section>
   </main>;
 }
+// A short single line with no closing punctuation is a section title.
+function isBlogHeading(t:string){return t.length>0&&t.length<=80&&!t.includes('\n')&&!/[.!?:;,"”)\]]$/.test(t)}
 export function BlogPost({slug}:{slug:string}){
   const [post,setPost]=useState<any>(null);
   const [error,setError]=useState('');
@@ -72,7 +74,7 @@ export function BlogPost({slug}:{slug:string}){
     <p className="sg-blog-meta">{post.publishedAt?new Date(post.publishedAt).toLocaleDateString('en-IN',{day:'numeric',month:'long',year:'numeric'}):'Draft'} · {post.authorName}</p>
     <h1>{post.title}</h1>
     {post.coverImage&&<img src={post.coverImage} alt="" className="sg-blog-cover"/>}
-    <div className="sg-blog-body">{String(post.body||'').split(/\n{2,}/).map((para:string,i:number)=><p key={i}>{para}</p>)}</div>
+    <div className="sg-blog-body">{String(post.body||'').split(/\n{2,}/).map((para:string,i:number)=>{const t=para.trim();if(/^#{2,3}\s/.test(t))return <h2 key={i}>{t.replace(/^#+\s*/,'')}</h2>;return isBlogHeading(t)?<h2 key={i}>{t}</h2>:<p key={i}>{para}</p>})}</div>
     {!!post.tags?.length&&<div className="sg-blog-tags">{post.tags.map((t:string)=><span key={t}>{t}</span>)}</div>}
   </main>;
 }

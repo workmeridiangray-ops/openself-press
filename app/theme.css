@@ -757,5 +757,6 @@ body:not(.crm-mode) .sg-blog-post{max-width:720px;margin:0 auto;padding:48px 24p
 body:not(.crm-mode) .sg-blog-post h1{margin:10px 0 18px;overflow-wrap:anywhere}
 body:not(.crm-mode) .sg-blog-cover{width:100%;border-radius:14px;margin:18px 0}
 body:not(.crm-mode) .sg-blog-body p{line-height:1.8;margin:0 0 1.1em}
+body:not(.crm-mode) .sg-blog-body h2{font-size:1.35rem;line-height:1.3;margin:1.8em 0 .5em;letter-spacing:-.01em}
 body:not(.crm-mode) .sg-blog-tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:24px}
 body:not(.crm-mode) .sg-blog-tags span{font-size:.78rem;padding:4px 10px;border-radius:999px;background:var(--sage,#F1F3EE)}
