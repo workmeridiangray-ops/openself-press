@@ -13,6 +13,42 @@ export default function BlogAdmin() {
   const load = () => fetch('/api/blog').then(r => r.json()).then((d: any) => setPosts(d.posts || [])).catch(() => setError('Could not load posts'));
   useEffect(() => { load(); }, []);
 
+  // Prepared posts shipped with the site in /public/blog-import. Posts whose slug already exists are skipped.
+  const [pack, setPack] = useState<any>(null);
+  const [progress, setProgress] = useState('');
+  useEffect(() => { fetch('/blog-import/manifest.json').then(r => r.ok ? r.json() : null).then(setPack).catch(() => setPack(null)); }, []);
+  const known = new Set((posts || []).map(p => p.slug));
+  const pending = pack && posts ? Math.max(0, pack.count - (pack.slugs || []).filter((s: string) => known.has(s)).length) : 0;
+  const importAll = async () => {
+    setBusy(true); setError(''); setNotice('');
+    let imported = 0, skipped = 0, offset = 0;
+    const startedAt = new Date().toISOString();
+    try {
+      for (const part of pack.parts) {
+        const list: any[] = await (await fetch('/blog-import/' + part)).json();
+        for (let i = 0; i < list.length; i += 50) {
+          const chunk = list.slice(i, i + 50);
+          setProgress('Importing ' + (offset + 1) + '–' + (offset + chunk.length) + ' of ' + pack.count + '…');
+          const res = await fetch('/api/blog', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'import', posts: chunk, offset, startedAt }) });
+          const d: any = await res.json();
+          if (!res.ok) throw Error(d.error);
+          imported += d.imported; skipped += d.skipped; offset += chunk.length;
+        }
+      }
+      setNotice(imported + ' posts published' + (skipped ? ', ' + skipped + ' already on the blog' : '') + '.');
+    } catch (e: any) { setError('Import stopped after ' + imported + ' posts: ' + e.message + '. Run it again to continue; published posts are skipped.'); }
+    finally { setProgress(''); setBusy(false); load(); }
+  };
+  const edit = async (p: any) => {
+    setBusy(true); setError('');
+    try {
+      const d: any = await (await fetch('/api/blog?slug=' + encodeURIComponent(p.slug))).json();
+      if (d.error) throw Error(d.error);
+      const full = d.post;
+      setForm({ id: full.id, title: full.title, slug: full.slug, excerpt: full.excerpt || '', body: full.body || '', coverImage: full.coverImage || '', tags: (full.tags || []).join(', '), status: full.status });
+    } catch (e: any) { setError(e.message); } finally { setBusy(false); }
+  };
+
   const save = async () => {
     setBusy(true); setError(''); setNotice('');
     try {
@@ -56,6 +92,11 @@ export default function BlogAdmin() {
       <div><p className="eyebrow">MARKETING</p><h1>Blog</h1><p>Write posts for authors and readers. Published posts appear at /blog and in the sitemap.</p></div>
       <button className="primary" onClick={() => setForm({ ...empty })}><Plus size={17} />New post</button>
     </div>
+    {pack && pending > 0 && <section className="panel" style={{ marginBottom: 16 }}>
+      <h2 style={{ marginTop: 0 }}>{pending} prepared posts are ready to publish</h2>
+      <p className="muted">These posts ship with the site. Importing publishes them straight to /blog; any post whose address is already on the blog is skipped, so it is safe to run again.</p>
+      <button className="primary" disabled={busy} onClick={importAll}>{busy && progress ? progress : 'Publish ' + pending + ' posts'}</button>
+    </section>}
     {notice && <p className="muted">{notice}</p>}
     {error && <p className="muted" style={{ color: '#b04545' }}>{error}</p>}
     <section className="panel">
@@ -65,7 +106,7 @@ export default function BlogAdmin() {
           <td><span className={'badge ' + (p.status === 'Published' ? 'success' : '')}>{p.status}</span></td>
           <td>{p.publishedAt ? new Date(p.publishedAt).toLocaleDateString('en-IN') : '—'}</td>
           <td><div className="row-actions">
-            <button onClick={() => setForm({ id: p.id, title: p.title, slug: p.slug, excerpt: p.excerpt || '', body: p.body || '', coverImage: p.coverImage || '', tags: (p.tags || []).join(', '), status: p.status })}>Edit</button>
+            <button disabled={busy} onClick={() => edit(p)}>Edit</button>
             {p.status === 'Published' && <a className="table-action-link" href={'/blog/' + p.slug} target="_blank" rel="noreferrer">View<ArrowRight size={14} /></a>}
             <button onClick={() => remove(p.id)}>Delete</button>
           </div></td>

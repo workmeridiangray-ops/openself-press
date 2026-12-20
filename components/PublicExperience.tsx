@@ -47,22 +47,44 @@ export function RoyaltyPlanner(){const [values,setValues]=useState<any>({price:'
 export function BlogIndex(){
   const [posts,setPosts]=useState<any[]|null>(null);
   const [error,setError]=useState('');
+  const [shown,setShown]=useState(24);
+  const [topic,setTopic]=useState('');
+  const [query,setQuery]=useState('');
   useEffect(()=>{fetch('/api/blog').then(r=>r.json()).then((d:any)=>{if(d.error)setError(d.error);else setPosts(d.posts||[])}).catch(()=>setError('Could not load posts'))},[]);
+  const counts:Record<string,number>={};(posts||[]).forEach(p=>(p.tags||[]).forEach((t:string)=>{counts[t]=(counts[t]||0)+1}));
+  const topics=Object.entries(counts).sort((a,b)=>b[1]-a[1]).slice(0,10).map(([t])=>t);
+  const q=query.trim().toLowerCase();
+  const visible=(posts||[]).filter(p=>(!topic||(p.tags||[]).includes(topic))&&(!q||(p.title+' '+(p.excerpt||'')).toLowerCase().includes(q)));
   return <main className="sg-blog-index">
     <section className="sg-section-head"><p className="sg-pill"><span className="sg-pulse"/>From the desk</p><h1>Notes on publishing, printing and selling books in India.</h1><p className="lead">Guidance for authors on manuscripts, ISBNs, distribution and royalties.</p></section>
+    {posts&&posts.length>12&&<section className="sg-blog-filters"><input type="search" aria-label="Search posts" placeholder="Search posts" value={query} onChange={e=>{setQuery(e.target.value);setShown(24)}}/><div>{['',...topics].map(t=><button key={t||'all'} className={topic===t?'active':''} onClick={()=>{setTopic(t);setShown(24)}}>{t||'All posts'}</button>)}</div></section>}
     <section className="sg-blog-grid">
       {posts===null&&!error&&<p className="muted">Loading posts…</p>}
       {error&&<p className="muted">{error}</p>}
       {posts&&!posts.length&&<p className="muted">No posts yet. Check back soon.</p>}
-      {posts&&posts.map(p=><a key={p.id} className="sg-blog-card" href={'/blog/'+p.slug}>
+      {posts&&!!posts.length&&!visible.length&&<p className="muted">No posts match. Try another word or topic.</p>}
+      {visible.slice(0,shown).map(p=><a key={p.id} className="sg-blog-card" href={'/blog/'+p.slug}>
         {p.coverImage&&<img src={p.coverImage} alt="" loading="lazy"/>}
         <div><p className="sg-blog-meta">{p.publishedAt?new Date(p.publishedAt).toLocaleDateString('en-IN',{day:'numeric',month:'long',year:'numeric'}):'Draft'}{p.status==='Draft'&&<span className="badge">Draft</span>}</p><h2>{p.title}</h2><p>{p.excerpt}</p></div>
       </a>)}
     </section>
+    {visible.length>shown&&<div className="sg-blog-more"><button onClick={()=>setShown(shown+24)}>Show more posts ({visible.length-shown} more)</button></div>}
   </main>;
 }
 // A short single line with no closing punctuation is a section title.
-function isBlogHeading(t:string){return t.length>0&&t.length<=80&&!t.includes('\n')&&!/[.!?:;,"”)\]]$/.test(t)}
+function isBlogHeading(t:string){return t.length>0&&t.length<=80&&!t.includes('\n')&&!t.startsWith('•')&&!/[.!?:;,"”)\]]$/.test(t)}
+// Paragraphs that start with a bullet become list items; consecutive ones share a list.
+function blogBlocks(body:string){
+  const out:any[]=[];let items:string[]=[];
+  const flush=()=>{if(items.length){out.push(<ul key={'u'+out.length}>{items.map((t,i)=><li key={i}>{t}</li>)}</ul>);items=[]}};
+  String(body||'').split(/\n{2,}/).forEach(para=>{const t=para.trim();if(!t)return;
+    if(t.startsWith('•')){items.push(t.replace(/^•\s*/,''));return}
+    flush();
+    if(/^#{2,3}\s/.test(t))out.push(<h2 key={out.length}>{t.replace(/^#+\s*/,'')}</h2>);
+    else if(isBlogHeading(t))out.push(<h2 key={out.length}>{t}</h2>);
+    else out.push(<p key={out.length}>{para}</p>)});
+  flush();return out;
+}
 export function BlogPost({slug}:{slug:string}){
   const [post,setPost]=useState<any>(null);
   const [error,setError]=useState('');
@@ -74,7 +96,7 @@ export function BlogPost({slug}:{slug:string}){
     <p className="sg-blog-meta">{post.publishedAt?new Date(post.publishedAt).toLocaleDateString('en-IN',{day:'numeric',month:'long',year:'numeric'}):'Draft'} · {post.authorName}</p>
     <h1>{post.title}</h1>
     {post.coverImage&&<img src={post.coverImage} alt="" className="sg-blog-cover"/>}
-    <div className="sg-blog-body">{String(post.body||'').split(/\n{2,}/).map((para:string,i:number)=>{const t=para.trim();if(/^#{2,3}\s/.test(t))return <h2 key={i}>{t.replace(/^#+\s*/,'')}</h2>;return isBlogHeading(t)?<h2 key={i}>{t}</h2>:<p key={i}>{para}</p>})}</div>
+    <div className="sg-blog-body">{blogBlocks(post.body)}</div>
     {!!post.tags?.length&&<div className="sg-blog-tags">{post.tags.map((t:string)=><span key={t}>{t}</span>)}</div>}
   </main>;
 }

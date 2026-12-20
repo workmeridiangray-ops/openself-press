@@ -12,8 +12,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     for (const b of books) entries.push({ url: SITE + '/book/' + b.id, lastModified: new Date(b.updated), changeFrequency: 'weekly', priority: 0.7 });
   } catch {}
   try {
-    const posts = (await db().prepare("SELECT data,updated FROM records WHERE kind='Blog' AND status='Published'").all<any>()).results;
-    for (const p of posts) { try { const d = JSON.parse(p.data); if (d.slug) entries.push({ url: SITE + '/blog/' + d.slug, lastModified: new Date(p.updated), changeFrequency: 'monthly', priority: 0.5 }); } catch {} }
+    const posts = (await db().prepare("SELECT json_extract(data,'$.slug') AS slug,updated FROM records WHERE kind='Blog' AND status='Published'").all<any>()).results;
+    for (const p of posts) { if (p.slug) entries.push({ url: SITE + '/blog/' + p.slug, lastModified: new Date(p.updated), changeFrequency: 'monthly', priority: 0.5 }); }
   } catch {}
   return entries;
 }

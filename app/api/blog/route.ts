@@ -16,8 +16,9 @@ export async function GET(req: Request) {
       if (row.status !== 'Published' && !staffMode) return reply({ error: 'Post not found' }, 404);
       return reply({ post: { id: row.id, status: row.status, ...d } });
     }
+    // The list never carries post bodies: with hundreds of posts they would make the blog page slow.
     const rows = (await db().prepare("SELECT * FROM records WHERE kind='Blog' ORDER BY created DESC").all<any>()).results
-      .map((r: any) => ({ id: r.id, status: r.status, ...JSON.parse(r.data) }))
+      .map((r: any) => { const { body, ...d } = JSON.parse(r.data); return { id: r.id, status: r.status, ...d }; })
       .filter((p: any) => staffMode || p.status === 'Published');
     return reply({ posts: rows });
   } catch (e: any) { return reply({ error: e.message || 'Unable to load posts' }, 400); }
@@ -57,6 +58,37 @@ export async function POST(req: Request) {
       const id = await create(u.userId, 'Blog', status, data);
       await audit(id, u.email, 'Blog post created: ' + title);
       return reply({ ok: true, id });
+    }
+    if (b.action === 'import') {
+      // Staff-only bulk import of prepared posts (the files in /public/blog-import, sent by the Blog admin page).
+      const posts: any[] = Array.isArray(b.posts) ? b.posts.slice(0, 100) : [];
+      if (!posts.length) throw Error('No posts to import');
+      const offset = Math.max(0, Number(b.offset) || 0);
+      const base = Number.isFinite(Date.parse(b.startedAt)) ? Date.parse(b.startedAt) : Date.now();
+      const slugs = posts.map(p => slugify(p.slug || p.title)).filter(Boolean);
+      const existing = new Set<string>();
+      for (let i = 0; i < slugs.length; i += 50) {
+        const chunk = slugs.slice(i, i + 50);
+        const found = (await db().prepare(`SELECT json_extract(data,'$.slug') AS s FROM records WHERE kind='Blog' AND json_extract(data,'$.slug') IN (${chunk.map(() => '?').join(',')})`).bind(...chunk).all<any>()).results;
+        found.forEach((r: any) => existing.add(r.s));
+      }
+      const statements: any[] = [];
+      let skipped = 0;
+      posts.forEach((p: any, i: number) => {
+        const title = text(p.title, 200), body = text(p.body, 50000), slug = slugify(p.slug || p.title);
+        if (!title || !body || !slug || existing.has(slug)) { skipped++; return; }
+        existing.add(slug);
+        const at = new Date(base - (offset + i) * 60000).toISOString();
+        const data = {
+          title, slug, excerpt: text(p.excerpt, 400), body, coverImage: '',
+          tags: Array.isArray(p.tags) ? p.tags.map((t: any) => text(t, 40)).filter(Boolean).slice(0, 8) : [],
+          authorName: text(p.authorName, 100) || 'Open Shelf Press Editorial Team', publishedAt: at,
+        };
+        statements.push(db().prepare('INSERT INTO records VALUES(?,?,?,?,?,?,?,1)').bind(crypto.randomUUID(), 'system', 'Blog', 'Published', JSON.stringify(data), at, at));
+      });
+      for (let i = 0; i < statements.length; i += 50) await db().batch(statements.slice(i, i + 50));
+      if (statements.length) await audit('blog-import', u.email, 'Blog posts imported: ' + statements.length);
+      return reply({ ok: true, imported: statements.length, skipped });
     }
     if (b.action === 'delete') {
       const r = await record(b.id, u);
