@@ -111,13 +111,13 @@ export default function FreePublishingDrive(){
 
   return <main className="content-section page-content book-start sg-fp">
     <div className="sg-fp-hero"><div className="sg-fp-copy">
-    <p className="sg-pill"><span className="sg-pulse"/>100 free publishing places</p>
+    <p className="sg-pill"><span className="sg-pulse"/>Free publishing, open to every writer</p>
     <h1>Your book has been waiting long enough.</h1>
-    <p className="lead">Finishing a manuscript is hard enough without wondering how you'll ever afford to publish it. For the next 100 writers who apply, we're taking that question off the table completely — no publishing fee, no hidden cost, no catch. Just your story, made real.</p>
+    <p className="lead">Finishing a manuscript is hard enough without wondering how you'll ever afford to publish it. Every writer can apply, and we take that question off the table completely — no publishing fee, no hidden cost, no catch. Just your story, made real.</p>
 
     <div className="sg-fp-perks">
       <article className="journey-card"><Sparkles size={25}/><h3>Nothing to pay</h3><p>Printing, ISBN, barcode and distribution — the cost is ours to carry, not yours.</p></article>
-      <article className="journey-card"><BookOpen size={25}/><h3>It stays yours</h3><p>Your name on the cover, your rights in your hands, your royalties in your account.</p></article>
+      <article className="journey-card"><BookOpen size={25}/><h3>It stays yours</h3><p>Your name on the cover, your rights in your hands, and 100% of your royalties in your account.</p></article>
       <article className="journey-card"><ShieldCheck size={25}/><h3>Printed and listed, free</h3><p>Free ISBN, free barcode, and your book properly distributed as a paperback and ebook — no publishing cost to you.</p></article>
     </div>
     </div>
@@ -215,12 +215,14 @@ export default function FreePublishingDrive(){
         <button className="primary" disabled={busy}>{busy?'Submitting…':step===STEP_LABELS.length-1?'Submit application':'Continue'}<ArrowRight size={16}/></button>
       </div>
     </form>
-    <p className="muted" style={{textAlign:'center',marginTop:20,fontSize:13}}>This just reserves your place in line — no payment, no obligation, and no fixed publishing date yet. We'll be in touch.</p>
+    <p className="muted" style={{textAlign:'center',marginTop:20,fontSize:13}}>Applying is free, with no payment and no obligation. We'll be in touch about your publishing date.</p>
     </div></div>
     <PartnerLogos/>
     <section className="public-faq" style={{marginBottom:40}}>
       <h2>How this actually works</h2>
       {[
+        ['Who can apply?','Everyone. There is no limit on places and no eligibility test. Any writer with a manuscript can apply for free publishing.'],
+        ['How do royalties work?','You keep 100% of your royalties. Each store (for example Amazon or Flipkart) deducts its own commission and fees from the sale price, and printing cost is deducted for printed copies. Everything left after those deductions is paid to you. Open Shelf Press keeps nothing from your royalty.'],
         ['Is distribution really free?','Yes. There is no cost to you for printing, ISBN, barcode or distribution. This program covers all of it.'],
         ['Where will my book actually be available?','As a paperback, in India and in most countries worldwide. As an ebook, everywhere — including Google Play Books and Amazon Kindle. Within India, your book also goes up on Amazon and Flipkart, alongside our own website.'],
         ['Do I get my own author page?',"Yes — a shareable author page of your own, which you'll be able to manage yourself from your author studio once that feature opens."],

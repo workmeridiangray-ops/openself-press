@@ -34,7 +34,7 @@ const SELF_PUBLISH=[
   },
 ];
 
-const PACKAGES=[
+export const PACKAGES=[
   {
     name:'Essential',
     Icon:Feather,
@@ -49,7 +49,7 @@ const PACKAGES=[
       '1 round of file correction before print',
       'Author copies at printing cost',
     ],
-    route:'Self-guided',
+    route:'Expert',
   },
   {
     name:'Signature',
@@ -64,7 +64,7 @@ const PACKAGES=[
       'Your own author page on our site',
       'Launch starter kit: social graphics + listing optimization',
     ],
-    route:'Self-guided',
+    route:'Expert',
     popular:true,
   },
   {
@@ -85,7 +85,7 @@ const PACKAGES=[
   },
 ];
 
-function PackageCard({pkg}:{pkg:typeof PACKAGES[number]}){
+export function PackageCard({pkg}:{pkg:typeof PACKAGES[number]}){
   const price=useFormattedPrice();
   const Icon=pkg.Icon;
   return <section className={'panel publishing-route-card'+(pkg.popular?' selected':'')} style={pkg.popular?{borderColor:'var(--accent)',boxShadow:'0 0 0 2px var(--accent)'}:{}}>
