@@ -11,7 +11,7 @@ function Updates({items}:{items:any[]}){return <section className="studio-card">
 function Todo({todo}:{todo:any[]}){if(!todo.length)return null;return <section className="studio-card studio-todo"><div className="studio-card-head"><h2>Needs your attention</h2><span className="studio-status s-changes-requested">{todo.length} open</span></div><ul>{todo.slice(0,5).map((x:any,i:number)=><li key={i}><AlertTriangle size={16}/><span>{x.t}</span><a className="studio-btn studio-btn-sm studio-btn-primary" href={x.h}>{x.a}</a></li>)}</ul></section>}
 function FirstSteps({name,onStart}:{name:string,onStart:()=>void}){
  const steps:[string,string,string,boolean][]=[['Create your account','Done','',true],['Add your book details','Title, genre, language and a short description for the stores.','About 3 min',false],['Upload your manuscript and cover','Word or PDF. No cover yet? You can choose cover design help.','About 5 min',false],['Submit for review','An editor checks your files and replies within two working days.','',false]];
- return <div className="studio studio-stage-new">
+ return <div className="studio studio-overview studio-stage-new">
   <header className="studio-head"><div><h1>Welcome, {name}</h1><p>Let’s get your first book published. Here is everything you need to do.</p></div><div className="studio-head-actions"><a className="studio-btn" href="/publishing-checklist"><FileText size={16}/>Publishing checklist</a></div></header>
   <div className="studio-grid-main">
    <section className="studio-card"><div className="studio-card-head"><h2>Get your book ready</h2><span className="studio-progress"><span>1 of 4 complete</span><i><b style={{width:'25%'}}/></i></span></div>
@@ -27,7 +27,7 @@ function InProgress({book,cover,todo,updates,name}:{book:any,cover:string,todo:a
  const reviewDone=['Approved','In production','Published','Accepted'].includes(book.status);
  const track:[string,string,boolean][]=[['Submitted','',true],['Review',book.status==='Changes requested'?'Corrections requested':reviewDone?'Done':'In progress',reviewDone],['ISBN',d.isbn||'Next',!!d.isbn],['Proof',d.proofAccepted?'Approved':'You approve',!!d.proofAccepted],['On sale','18 stores',book.status==='Published']];
  const current=track.findIndex(([, ,done])=>!done);
- return <div className="studio studio-stage-review">
+ return <div className="studio studio-overview studio-stage-review">
   <header className="studio-head"><div className="studio-book-head">{cover?<img src={cover} alt=""/>:<span className="studio-thumb studio-thumb-lg"><BookOpen size={20}/></span>}<div><h1>{d.title||'Your book'} <span className={'studio-status s-'+String(book.status).toLowerCase().replace(/\s+/g,'-')}>{draft?'Draft':book.status}</span></h1><p>{draft?saved+' of 6 steps saved. Finish them, then submit for review.':(d.formats||[d.binding].filter(Boolean)).join(', ')+(d.formats?.length||d.binding?' · ':'')+'You get an email at every step.'}</p></div></div><div className="studio-head-actions"><a className="studio-btn studio-btn-primary" href={'/workspace/books/'+book.id}>{draft?'Continue your book':'Open your book'}<ArrowRight size={16}/></a></div></header>
   <div className="studio-grid-main">
    <div className="studio-col">
@@ -60,7 +60,7 @@ export default function AuthorDashboard({data,onStart,onRequest,view='overview'}
  const kpis:[string,string,string][]=[['Books published',String(model.published.length),model.drafts.length+' in progress'],['Copies sold',String(model.units),'All stores, net of returns'],['Royalties earned',money(model.earnings),'From released statements'],['Wallet balance',money(model.balance),'Available to withdraw'],['Stores live',String(live.length),(dist.length-live.length)+' in store review']];
  const firstName=String(data.user?.name||'').split(' ')[0]||'there';
  if(model.published.length===0){if(!model.books.length)return <FirstSteps name={firstName} onStart={onStart}/>;const current=[...model.books].sort((a:any,b:any)=>String(b.updated).localeCompare(String(a.updated)))[0];return <InProgress book={current} cover={coverOf(current)} todo={todo} updates={model.notifications} name={firstName}/>}
- return <div className="studio">
+ return <div className="studio studio-overview">
   <header className="studio-head"><div><h1>Good to see you, {firstName}</h1><p>Here is how your books are doing.</p></div><div className="studio-head-actions">{model.published.length>0&&<a className="studio-btn" href="/workspace/author-copies">Order author copies</a>}<button className="studio-btn studio-btn-primary" onClick={onStart}><Plus size={16}/>New book</button></div></header>
   <section className="studio-kpis">{kpis.map(([k,v,s])=><div key={k}><span>{k}</span><strong>{v}</strong><small>{s}</small></div>)}</section>
   {todo.length>0&&<section className="studio-card studio-todo"><h2>Needs your attention <em>{todo.length}</em></h2><ul>{todo.slice(0,5).map((x,i)=><li key={i}><span>{x.t}</span><a href={x.h}>{x.a}</a></li>)}</ul></section>}
