@@ -241,3 +241,10 @@ body:not(.crm-mode) .ost-app .eyebrow{font-size:12px;font-weight:500;color:var(-
 .ost-app .ost-row>input:not([type=checkbox]){height:34px}
 .ost-app .calculator-result,.ost-app .calculator-result *{text-align:left}
 .ost-app .ost-head .lead{font-size:14px}
+body:not(.crm-mode) .ost-app .calculator-result{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;text-align:left}
+body:not(.crm-mode) .ost-app .calculator-result>*{align-self:stretch;text-align:left}
+body:not(.crm-mode) .ost-app .calculator-result .ost-row{align-self:flex-start}
+body:not(.crm-mode) .ost-app select,body:not(.crm-mode) .ost-app input,body:not(.crm-mode) .ost-app textarea{font-size:13px}
+body:not(.crm-mode) .ost-app .primary,body:not(.crm-mode) .ost-app .ost-btn{height:34px;min-height:34px;padding:0 14px;font-size:13px;font-weight:500;border-radius:6px;line-height:1;letter-spacing:0}
+body:not(.crm-mode) .ost-app .primary svg,body:not(.crm-mode) .ost-app .ost-btn svg{width:15px;height:15px}
+body:not(.crm-mode) .ost-app .calculator-result .primary{width:100%;margin-top:16px}
