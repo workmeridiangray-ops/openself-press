@@ -35,7 +35,8 @@ export function Field({label,children,hint}:{label:string,children:React.ReactNo
 export function CopyButton({text,label='Copy text'}:{text:string,label?:string}){const [done,setDone]=useState(false);return <button type="button" className="ost-btn" onClick={async()=>{try{await navigator.clipboard.writeText(text);setDone(true);setTimeout(()=>setDone(false),2000)}catch{}}}>{done?<><Check size={16}/>Copied</>:<><Copy size={16}/>{label}</>}</button>}
 export function PrintButton({label='Print or save as PDF'}:{label?:string}){return <button type="button" className="ost-btn" onClick={()=>window.print()}><Printer size={16}/>{label}</button>}
 export function Cta({title,body,href,label}:{title:string,body:string,href:string,label:string}){return <section className="ost-cta ost-noprint"><div><h2>{title}</h2><p>{body}</p></div><a className="primary" href={href}>{label}<ArrowRight size={16}/></a></section>}
-export function Head({eyebrow='FREE TOOL',title,lead}:{eyebrow?:string,title:string,lead:string}){return <div className="ost-noprint"><p className="eyebrow">{eyebrow}</p><h1>{title}</h1><p className="lead">{lead}</p></div>}
+export const ToolCtx=React.createContext<Tool|undefined>(undefined);
+export function Head({eyebrow='FREE TOOL',title,lead}:{eyebrow?:string,title:string,lead:string}){const t=React.useContext(ToolCtx);const Icon=t?.Icon;return <div className="ost-head ost-noprint">{Icon&&<span className="ost-head-icon"><Icon size={20}/></span>}<div><p className="eyebrow">{eyebrow}</p><h1>{title.replace(/\.$/,'')}</h1><p className="lead">{lead}</p></div></div>}
 export function Notes({title,children}:{title:string,children:React.ReactNode}){return <section className="ost-notes ost-noprint"><h2>{title}</h2>{children}</section>}
 
 export type Tool={href:string,title:string,blurb:string,Icon:any,cat:string};

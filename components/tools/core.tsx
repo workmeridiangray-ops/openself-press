@@ -1,14 +1,14 @@
 'use client';
 import React,{useMemo,useState} from 'react';
 import {ArrowRight,Download} from 'lucide-react';
-import {inr,rupees,SIZES,FONT_FACTOR,FRONT_BACK_PAGES,MM_PER_PAGE,estimatePrint,Field,CopyButton,Cta,Related,type Size} from './shared';
+import {inr,rupees,SIZES,FONT_FACTOR,FRONT_BACK_PAGES,MM_PER_PAGE,estimatePrint,Field,CopyButton,Cta,Related,Head,type Size} from './shared';
 /* ------------------------------------------------------------------ words to pages */
 export function WordsToPages(){
   const [words,setWords]=useState('60000');const [size,setSize]=useState<Size>('A5');const [font,setFont]=useState('11');
   const w=Number(words);const ready=Number.isFinite(w)&&w>=1000&&w<=1000000;
   const rows=useMemo(()=>SIZES.map(s=>{const body=Math.ceil(w/(s.wordsPerPage*FONT_FACTOR[font]));let pages=Math.max(24,body+FRONT_BACK_PAGES);if(pages%2)pages++;return {...s,pages,spine:pages*MM_PER_PAGE,one:estimatePrint(s.id,pages,1),ten:estimatePrint(s.id,pages,10)}}),[w,font]);
   const r=rows.find(x=>x.id===size)!;
-  return <main className="public-page-body"><p className="eyebrow">FREE TOOL</p><h1>How many pages will my book be?</h1><p className="lead">Enter your word count to see your page count, spine width and what a printed copy costs, for every size we print.</p>
+  return <main className="public-page-body"><Head eyebrow="FREE TOOL" title="How many pages will my book be?" lead="Enter your word count to see your page count, spine width and what a printed copy costs, for every size we print."/>
   <div className="calculator"><section className="panel"><div className="form-grid">
     <Field label="Word count" hint="In Word: Review → Word Count. Leave out notes and deleted drafts."><input type="number" min={1000} max={1000000} step={500} value={words} onChange={e=>setWords(e.target.value)}/></Field>
     <Field label="Trim size"><select value={size} onChange={e=>setSize(e.target.value as Size)}>{SIZES.map(s=><option key={s.id} value={s.id}>{s.label} — {s.mm}</option>)}</select></Field>
@@ -29,7 +29,7 @@ export function MrpCalculator(){
   const printR=auto==null?null:auto/100;
   const ready=fee!==''&&Number.isFinite(price)&&price>0&&Number.isFinite(f)&&f>=0&&f<100&&printR!=null&&Number.isFinite(u)&&u>=1;
   const storeCut=ready?price*f/100:0;const royalty=ready?price-storeCut-(printR as number):0;const minMrp=ready?Math.ceil((printR as number)/(1-f/100)):0;
-  return <main className="public-page-body"><p className="eyebrow">FREE TOOL</p><h1>Book price & royalty calculator.</h1><p className="lead">Set your price (MRP) and see what the store takes, what printing costs and what you keep. With Open Shelf Press you keep 100% of what is left.</p>
+  return <main className="public-page-body"><Head eyebrow="FREE TOOL" title="Book price & royalty calculator." lead="Set your price (MRP) and see what the store takes, what printing costs and what you keep. With Open Shelf Press you keep 100% of what is left."/>
   <div className="calculator"><section className="panel"><div className="form-grid">
     <Field label="Format"><select value={format} onChange={e=>setFormat(e.target.value as any)}><option value="paperback">Paperback</option><option value="ebook">Ebook</option></select></Field>
     {format==='paperback'&&<><Field label="Trim size"><select value={size} onChange={e=>setSize(e.target.value as Size)}>{SIZES.map(s=><option key={s.id} value={s.id}>{s.label} — {s.mm}</option>)}</select></Field>
@@ -61,7 +61,7 @@ export function RouteQuiz(){
   const score=answers.reduce((s,ai,qi)=>{const a=QUIZ[qi].a[ai];return [s[0]+a[1],s[1]+a[2],s[2]+a[3]]},[0,0,0]);
   const best=(['free','self','expert'] as const)[score.indexOf(Math.max(...score))];const res=RESULTS[best];
   const writing=answers[0]===2;
-  return <main className="public-page-body narrow-tool"><p className="eyebrow">FREE TOOL · 1 MINUTE</p><h1>Which publishing route fits your book?</h1><p className="lead">Answer five quick questions. There are no wrong answers.</p>
+  return <main className="public-page-body narrow-tool"><Head eyebrow="FREE TOOL · 1 MINUTE" title="Which publishing route fits your book?" lead="Answer five quick questions. There are no wrong answers."/>
   {!done?<section className="panel ost-quiz"><p className="muted">Question {step+1} of {QUIZ.length}</p><div className="ost-progress"><span style={{width:`${step/QUIZ.length*100}%`}}/></div><h2>{QUIZ[step].q}</h2><div className="ost-options">{QUIZ[step].a.map((a,i)=><button type="button" key={a[0]} className="ost-option" onClick={()=>setAnswers([...answers,i])}>{a[0]}<ArrowRight size={16}/></button>)}</div>{step>0&&<button type="button" className="ost-link" onClick={()=>setAnswers(answers.slice(0,-1))}>← Back</button>}</section>
   :<section className="panel ost-quiz"><p className="eyebrow">OUR SUGGESTION</p><h2>{res.title}</h2><p>{res.body}</p>{writing&&<p className="ost-note">Still writing? Start with our <a href="/tools/words-to-pages">words to pages tool</a> and <a href="/tools/book-templates">free Word templates</a>, and come back when your draft is done.</p>}<a className="primary" href={res.href}>{res.label}<ArrowRight size={16}/></a><button type="button" className="ost-link" onClick={()=>setAnswers([])}>Start again</button></section>}
   <section className="ost-notes"><h2>What about traditional publishing?</h2><p>Traditional publishers pay for editing, design and printing, but they accept few manuscripts, often only through a literary agent, and it can take a year or more to reach shelves. Authors usually earn a smaller royalty and give the publisher their rights for a set period. Self-publishing is faster and you keep your rights and more of each sale, but you choose and pay for any help you need. Many authors self-publish first and still approach traditional publishers later.</p></section>
@@ -99,7 +99,7 @@ export function IsbnTools(){
   const thirteen=res.ok?(res.kind===13?d:to13(d)):null;const ten=res.ok?(res.kind===10?d:to10(d)):null;
   const svg=thirteen?ean13Svg(thirteen,''):'';
   const download=()=>{const url=URL.createObjectURL(new Blob([svg],{type:'image/svg+xml'}));const a=document.createElement('a');a.href=url;a.download=`isbn-${thirteen}-barcode.svg`;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};
-  return <main className="public-page-body"><p className="eyebrow">FREE TOOL</p><h1>ISBN checker, converter and barcode maker.</h1><p className="lead">Paste an ISBN to check it, convert between ISBN-10 and ISBN-13, and download a print-ready barcode for your back cover.</p>
+  return <main className="public-page-body"><Head eyebrow="FREE TOOL" title="ISBN checker, converter and barcode maker." lead="Paste an ISBN to check it, convert between ISBN-10 and ISBN-13, and download a print-ready barcode for your back cover."/>
   <div className="calculator"><section className="panel"><div className="form-grid"><Field label="ISBN (10 or 13 digits, hyphens are fine)"><input value={raw} onChange={e=>setRaw(e.target.value)} placeholder="978-93-xxxxx-xx-x" inputMode="numeric"/></Field></div><p className={res.ok?'ost-ok':'muted'}>{res.msg}</p>{res.ok&&<dl className="ost-dl"><dt>ISBN-13</dt><dd>{thirteen}</dd><dt>ISBN-10</dt><dd>{ten??'None — ISBNs starting 979 have no ISBN-10'}</dd></dl>}</section>
   <section className="panel calculator-result">{thirteen?<><p className="eyebrow">YOUR BARCODE</p><div className="ost-barcode" dangerouslySetInnerHTML={{__html:svg}}/><button type="button" className="primary" onClick={download}><Download size={16}/>Download SVG</button><p className="muted">SVG scales without blurring. Place it on the back cover at about 38 × 25 mm or larger, on a white background.</p></>:<><p className="eyebrow">BARCODE</p><h3>Enter a valid ISBN</h3><p>Your EAN-13 barcode appears here.</p></>}</section></div>
   <section className="ost-notes"><h2>How to get a free ISBN in India</h2><p>In India, ISBNs are issued by the Raja Rammohun Roy National Agency for ISBN, under the Ministry of Education. Applications are made online at <a href="https://isbn.gov.in" target="_blank" rel="noopener">isbn.gov.in</a>, and the ISBN itself costs nothing. Be careful of agents who charge for the number itself.</p>
@@ -129,7 +129,7 @@ export function CopyrightPage(){
     ...(v.publisher?['',`Published by ${v.publisher}`]:[]),...(v.india?['Printed in India']:[]),
   ];
   const text=lines.join('\n').replace(/\n{3,}/g,'\n\n');
-  return <main className="public-page-body"><p className="eyebrow">FREE TOOL</p><h1>Copyright page generator.</h1><p className="lead">Fill in your book's details and copy a ready copyright page. It usually sits on the back of the title page.</p>
+  return <main className="public-page-body"><Head eyebrow="FREE TOOL" title="Copyright page generator." lead="Fill in your book's details and copy a ready copyright page. It usually sits on the back of the title page."/>
   <div className="calculator"><section className="panel"><div className="form-grid">
     <Field label="Book title"><input value={v.title} onChange={set('title')}/></Field>
     <Field label="Subtitle (optional)"><input value={v.subtitle} onChange={set('subtitle')}/></Field>
@@ -149,7 +149,7 @@ export function CopyrightPage(){
 }
 
 /* ------------------------------------------------------------------ templates */
-export function BookTemplates(){return <main className="public-page-body"><p className="eyebrow">FREE DOWNLOAD</p><h1>Free Word templates for your book.</h1><p className="lead">Write straight into a file that is already set to a real book size, with mirrored margins, chapter styles and front pages in place.</p>
+export function BookTemplates(){return <main className="public-page-body"><Head eyebrow="FREE DOWNLOAD" title="Free Word templates for your book." lead="Write straight into a file that is already set to a real book size, with mirrored margins, chapter styles and front pages in place."/>
   <div className="ost-grid">{SIZES.map(s=><a key={s.id} className="ost-card" href={`/templates/open-shelf-book-template-${s.id}.docx`} download><Download size={22}/><h3>{s.label}</h3><p>{s.mm}<br/>{s.use}</p><span className="text-link">Download .docx<ArrowRight size={15}/></span></a>)}</div>
   <section className="ost-notes"><h2>What is inside</h2><ul><li>Page size and mirrored margins set for printing, with extra room on the inside edge for the binding.</li><li>A title page, a copyright page, a contents page and sample chapters.</li><li>Styles for chapter titles, body text and scene breaks: each chapter starts on a new page.</li><li>Works in Microsoft Word and opens in Google Docs and LibreOffice.</li></ul><p>Tip: use the Heading 1 style for every chapter title so Word can build your contents page automatically (References → Update Table). Not sure which size? See <a href="/tools/words-to-pages">how many pages each size gives you</a>.</p></section>
   <Cta title="Finished writing?" body="Send us your manuscript. Free publishing includes a file check, an ISBN and listing in stores." href="/free-publishing" label="Publish for free"/>
