@@ -222,7 +222,7 @@ export default function FreePublishingDrive(){
       <h2>How this actually works</h2>
       {[
         ['Who can apply?','Everyone. There is no limit on places and no eligibility test. Any writer with a manuscript can apply for free publishing.'],
-        ['How do royalties work?','You keep 100% of your royalties. Each store (for example Amazon or Flipkart) deducts its own commission and fees from the sale price, and printing cost is deducted for printed copies. Everything left after those deductions is paid to you. Open Shelf Press keeps nothing from your royalty.'],
+        ['How do royalties work?','You keep 100% of your royalties. Each store or platform (for example Amazon or Flipkart) deducts its own charges from the sale. Everything left is paid to you, and Open Shelf Press keeps nothing. You can see every sale and royalty in your author dashboard.'],
         ['Is distribution really free?','Yes. There is no cost to you for printing, ISBN, barcode or distribution. This program covers all of it.'],
         ['Where will my book actually be available?','As a paperback, in India and in most countries worldwide. As an ebook, everywhere — including Google Play Books and Amazon Kindle. Within India, your book also goes up on Amazon and Flipkart, alongside our own website.'],
         ['Do I get my own author page?',"Yes — a shareable author page of your own, which you'll be able to manage yourself from your author studio once that feature opens."],
