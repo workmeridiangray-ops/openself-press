@@ -251,3 +251,4 @@ body:not(.crm-mode) .ost-app .calculator-result .primary{width:100%;margin-top:1
 body:not(.crm-mode) .ost-app .calculator>.panel:last-child{position:sticky;top:136px}
 body:not(.crm-mode) .ost-app .ost-index-search input,body:not(.crm-mode) .ost-app .ost-side-search input{border:0!important;outline:0!important;box-shadow:none!important;background:transparent!important;border-radius:0!important}
 @media(max-width:1100px){body:not(.crm-mode) .ost-app .calculator>.panel:last-child{position:static}}
+body:not(.crm-mode) main.ost-index .ost-index-search input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]):not([type=file]),body:not(.crm-mode) .ost-app .ost-side-search input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]):not([type=file]){border:0 none transparent!important;box-shadow:none!important;outline:0!important;background:transparent!important}
