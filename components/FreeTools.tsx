@@ -127,7 +127,7 @@ export function ean13Svg(code:string,label:string){
   const m=2,q=11*m,h=70,w=bits.length*m+q*2;let bars='';
   for(let i=0;i<bits.length;i++)if(bits[i]==='1'){const guard=i<3||(i>=45&&i<50)||i>=92;bars+=`<rect x="${q+i*m}" y="20" width="${m}" height="${guard?h+8:h}"/>`}
   const t=(x:number,s:string)=>`<text x="${x}" y="${20+h+18}" font-family="monospace" font-size="15" text-anchor="middle">${s}</text>`;
-  const fmt=`ISBN ${code.slice(0,3)}-${code.slice(3,12)}-${code[12]}`;
+  const fmt=`ISBN ${code}`;
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${20+h+26}" viewBox="0 0 ${w} ${20+h+26}"><rect width="100%" height="100%" fill="#fff"/><text x="${w/2}" y="14" font-family="monospace" font-size="13" text-anchor="middle">${label||fmt}</text><g fill="#000">${bars}</g>${t(q-8,code[0])}${t(q+(3+21)*m,code.slice(1,7))}${t(q+(50+21)*m,code.slice(7))}</svg>`;
 }
 export function IsbnTools(){
