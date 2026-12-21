@@ -1,7 +1,8 @@
-import {list,record,settings,reply} from '../../../lib/server';
+import {list,record,settings,reply,edgeCached} from '../../../lib/server';
 import {books} from '../../../lib/catalogue';
 export const dynamic='force-dynamic';
-export async function GET(){try{
+export async function GET(req:Request){return edgeCached(req,300,load)}
+async function load(){try{
   const listings=await list('Catalogue');const dist=await list('Distribution');
   const catalogue=await Promise.all(listings.filter(r=>r.status==='Published').map(async r=>{
     let edition:any={};

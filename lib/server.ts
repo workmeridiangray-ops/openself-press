@@ -5,6 +5,8 @@ import {emailReady} from './business';
 const emailList=(k:string)=>String((env as any)[k]||'').split(/[\s,;]+/).map(x=>x.trim().toLowerCase()).filter(Boolean);
 const googleRole=(email:string)=>emailList('ADMIN_EMAILS').includes(String(email).toLowerCase())?'admin':emailList('STAFF_EMAILS').includes(String(email).toLowerCase())?'staff':null;
 export const db=()=>env.DB!;export const secrets=()=>env as any;
+// Public GET responses are cached at Cloudflare's edge so each visitor does not re-read the database.
+export async function edgeCached(req:Request,seconds:number,make:()=>Promise<Response>){const c=(globalThis as any).caches?.default;const key=new Request(new URL(req.url).toString(),{method:'GET'});if(c){try{const hit=await c.match(key);if(hit)return hit}catch{}}const res=await make();if(!c||res.status!==200)return res;const out=new Response(res.body,res);out.headers.set('Cache-Control','public, max-age=60, s-maxage='+seconds);try{await c.put(key,out.clone())}catch{}return out}
 export const reply=(data:any,status=200)=>Response.json(data,{status,headers:{'Cache-Control':'no-store'}});
 export async function user(){const u=await getApplicationUser();if(!u)throw Error('Sign in required');await db().prepare('INSERT OR IGNORE INTO members VALUES(?,?,?)').bind(u.userId,u.email,'author').run();const m=await db().prepare('SELECT role FROM members WHERE id=?').bind(u.userId).first<any>();return {...u,role:u.authMethod==='password'?'author':u.authMethod==='google'?(googleRole(u.email)||'author'):m?.role||'author'}}
 export const isStaff=(u:any)=>['staff','admin'].includes(u.role);

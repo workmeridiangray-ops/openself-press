@@ -1,9 +1,13 @@
-import {user,staff,isStaff,db,create,change,record,audit,reply,origin} from '../../../lib/server';
+import {edgeCached,user,staff,isStaff,db,create,change,record,audit,reply,origin} from '../../../lib/server';
 export const dynamic='force-dynamic';
 const text=(v:any,n=2000)=>String(v||'').trim().slice(0,n);
 const slugify=(s:string)=>String(s||'').toLowerCase().trim().replace(/[^a-z0-9]+/g,'-').replace(/(^-|-$)/g,'').slice(0,100);
 
 export async function GET(req: Request) {
+  if (!req.headers.get('cookie')) return edgeCached(req, 600, () => loadBlog(req));
+  return loadBlog(req);
+}
+async function loadBlog(req: Request) {
   try {
     const url = new URL(req.url);
     const slug = url.searchParams.get('slug');
