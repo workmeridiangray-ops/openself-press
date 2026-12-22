@@ -252,3 +252,11 @@ body:not(.crm-mode) .ost-app .calculator>.panel:last-child{position:sticky;top:1
 body:not(.crm-mode) .ost-app .ost-index-search input,body:not(.crm-mode) .ost-app .ost-side-search input{border:0!important;outline:0!important;box-shadow:none!important;background:transparent!important;border-radius:0!important}
 @media(max-width:1100px){body:not(.crm-mode) .ost-app .calculator>.panel:last-child{position:static}}
 body:not(.crm-mode) main.ost-index .ost-index-search input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]):not([type=file]),body:not(.crm-mode) .ost-app .ost-side-search input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]):not([type=file]){border:0 none transparent!important;box-shadow:none!important;outline:0!important;background:transparent!important}
+
+/* Guides list under each tool */
+body:not(.crm-mode) .ost-app .ost-guides{margin-top:28px}
+body:not(.crm-mode) .ost-app .ost-guide-list{list-style:none;margin:8px 0 0;padding:0;border:1px solid #e6e8eb;border-radius:8px;overflow:hidden;background:#fff}
+body:not(.crm-mode) .ost-app .ost-guide-list li{border-top:1px solid #eef0f2}
+body:not(.crm-mode) .ost-app .ost-guide-list li:first-child{border-top:0}
+body:not(.crm-mode) .ost-app .ost-guide-list a{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 14px;font-size:13px;color:#1f2328;text-decoration:none}
+body:not(.crm-mode) .ost-app .ost-guide-list a:hover{background:#f6f8fa;color:#0b57d0}
