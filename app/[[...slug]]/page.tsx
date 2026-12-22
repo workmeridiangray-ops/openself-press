@@ -61,7 +61,7 @@ const PAGES: Record<string, [string, string]> = {
   '/tools/permission-letter': ['Permission request letter for lyrics, quotes and photos', 'Generate a letter asking permission to use song lyrics, quotations, photos or artwork in your book.'],
   '/tools/ai-disclosure': ['AI disclosure for books: generated or assisted?', 'Find out whether your AI use counts as AI-generated or AI-assisted, and what KDP asks you to declare.'],
   '/tools/copyright-registration': ['How to register copyright for a book in India', 'Step-by-step copyright registration for a literary work at copyright.gov.in: Form XIV, fee and timeline.'],
-  '/tools/collaboration-agreements': ['Co-author and illustrator agreements, royalty split', 'Templates for co-author, illustrator and ghostwriter agreements, with a royalty split calculator.'],
+  '/tools/collaboration-agreements': ['Co-author and illustrator agreements, royalty split', 'Templates for co-author, illustrator, ghostwriter and translator agreements, with a royalty split calculator.'],
   '/tools/ebook-accessibility': ['Ebook accessibility checklist', 'What an accessible ebook needs: headings, alt text, reading order, contrast and accessibility metadata.'],
   '/tools/publisher-directory': ['Self-publishing companies in India compared', 'How Notion Press, Pothi, BlueRose, KDP, Google Play Books and others work, and what to check.'],
   '/tools/ebook-platforms': ['Ebook platform comparison: KDP vs Google Play vs Kobo', 'Royalty per sale, exclusivity and India-specific rules across the main ebook platforms.'],

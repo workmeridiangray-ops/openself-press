@@ -104,7 +104,7 @@ export function VanityChecker(){
   const [a,setA]=useState<Record<number,boolean>>({});const answered=Object.keys(a).length;const score=VQ.reduce((s,[,w],i)=>s+(a[i]?w:0),0);const max=VQ.reduce((s,[,w])=>s+w,0);
   const level=score>=8?{t:'High risk',d:'Several serious warning signs. Do not sign or pay until you have checked this publisher carefully.'}:score>=4?{t:'Some warning signs',d:'Get clear written answers before you go further.'}:{t:'Low risk so far',d:'No major warning signs from your answers. Still read the full contract.'};
   return <main className="public-page-body"><Head title="Is this publisher legit?" lead="Answer ten yes-or-no questions about a publisher's offer to see how many vanity-press warning signs it shows."/>
-  <section className="panel ost-block"><table className="ost-table"><tbody>{VQ.map(([q,,why],i)=><tr key={i}><td><strong>{q}</strong><br/><span className="muted">{why}</span></td><td style={{whiteSpace:'nowrap'}}><div className="ost-chips"><button type="button" className={a[i]===true?'ost-chip on':'ost-chip'} onClick={()=>setA({...a,[i]:true})}>Yes</button><button type="button" className={a[i]===false?'ost-chip on':'ost-chip'} onClick={()=>setA({...a,[i]:false})}>No</button></div></td></tr>)}</tbody></table></section>
+  <section className="panel ost-block"><table className="ost-table"><tbody>{VQ.map(([q,,why],i)=><tr key={i}><td><strong>{q}</strong><br/><span className="muted">{why}</span></td><td style={{whiteSpace:'nowrap'}}><div className="ost-chips"><button type="button" className={a[i]===true?'ost-chip on':'ost-chip'} onClick={()=>setA(x=>({...x,[i]:true}))}>Yes</button><button type="button" className={a[i]===false?'ost-chip on':'ost-chip'} onClick={()=>setA(x=>({...x,[i]:false}))}>No</button></div></td></tr>)}</tbody></table></section>
   <section className="panel ost-block"><p className="eyebrow">RESULT · {answered} OF 10 ANSWERED</p><h2>{answered?level.t:'—'}</h2><p>{answered?level.d:'Answer the questions above.'}</p>{answered>0&&<><div className="ost-progress"><span style={{width:`${Math.round(score/max*100)}%`}}/></div><p className="muted">Warning score {score} of {max}</p></>}</section>
   <Notes title="Next steps"><ul><li>Read <a href="/blog/vanity-publishing-how-to-spot-it">how to spot vanity publishing</a>.</li><li>Paste the contract into the <a href="/tools/contract-checker">contract red-flag checker</a>.</li><li>Compare real costs with the <a href="/tools/publisher-comparison">publisher cost comparison</a>.</li></ul><p className="muted">This tool scores your answers only; it does not rate any named company.</p></Notes>
   <Related skip="/tools/is-this-publisher-legit"/></main>;
@@ -176,7 +176,7 @@ export function AiDisclosure(){
   const [a,setA]=useState<Record<string,boolean>>({});
   const gen=AIQ.filter(q=>q.gen&&a[q.id]);const assisted=AIQ.filter(q=>!q.gen&&a[q.id]);
   return <main className="public-page-body"><Head title="AI use disclosure helper." lead="Find out whether your use of AI counts as AI-generated or AI-assisted, and what to declare when you publish."/>
-  <section className="panel ost-block"><p className="eyebrow">TICK EVERYTHING THAT APPLIES</p>{AIQ.map(q=><label className="ost-check" key={q.id}><input type="checkbox" checked={!!a[q.id]} onChange={e=>setA({...a,[q.id]:e.target.checked})}/>{q.q}</label>)}</section>
+  <section className="panel ost-block"><p className="eyebrow">TICK EVERYTHING THAT APPLIES</p>{AIQ.map(q=><label className="ost-check" key={q.id}><input type="checkbox" checked={!!a[q.id]} onChange={e=>{const v=e.target.checked;setA(x=>({...x,[q.id]:v}))}}/>{q.q}</label>)}</section>
   <section className="panel ost-block"><p className="eyebrow">RESULT</p>{gen.length?<><h2>Declare AI-generated content</h2><p>Your book includes AI-generated {gen.map(g=>g.id==='text'?'text':g.id==='images'?'images':'translation').join(', ')}. Amazon KDP asks you to tell it about AI-generated text, images and translations when you publish or republish, and counts content as AI-generated even if you edited it substantially afterwards.</p></>:assisted.length?<><h2>AI-assisted: no KDP declaration needed</h2><p>KDP does not require you to disclose AI-assisted work, where you created the content yourself and used AI to edit, refine, check or brainstorm.</p></>:<><h2>Nothing to declare</h2><p>Tick what applies above.</p></>}
   <p>Either way, you are responsible for the whole book: check that AI output does not copy anyone else's work, and that facts are correct.</p></section>
   <Notes title="Other stores and the law"><ul><li>Store rules differ and change. Check each store's current content guidelines before you publish. Read <Src href="https://kdp.amazon.com/help/topic/G200672390">KDP's content guidelines</Src>.</li><li>Some stores restrict or reject books that are mostly AI-generated. Being open about your process protects your account.</li><li>Whether purely AI-generated text can be protected by copyright is unsettled in many countries, including India. Your own writing and creative choices are what copyright protects.</li></ul><p className="muted">Checked against KDP's published guidelines in December 2026.</p></Notes>
@@ -208,7 +208,7 @@ export function CopyrightRegistration(){
    Collaboration agreements and royalty splits
    ===================================================================== */
 type Person={name:string,role:string,share:string};
-const TEMPLATES={coauthor:'Co-author agreement',illustrator:'Illustrator agreement',ghost:'Ghostwriter agreement'} as const;
+const TEMPLATES={coauthor:'Co-author agreement',illustrator:'Illustrator agreement',ghost:'Ghostwriter agreement',translator:'Translator agreement'} as const;
 export function CollabAgreements(){
   const [people,setPeople]=useState<Person[]>([{name:'Author A',role:'Co-author',share:'50'},{name:'Author B',role:'Co-author',share:'50'}]);const [royalty,setRoyalty]=useState('10000');
   const [t,setT]=useState<keyof typeof TEMPLATES>('coauthor');const [book,setBook]=useState('');
@@ -244,7 +244,22 @@ Author: [author]   Illustrator: [illustrator]
 7. Originality. The illustrator confirms the work is original and does not copy anyone else's.
 8. Cancellation. If the project is cancelled, the illustrator keeps payment for work done to date.
 
-Signed: Author ________  Illustrator ________  Date ________`:`GHOSTWRITER AGREEMENT
+Signed: Author ________  Illustrator ________  Date ________`:t==='translator'?`TRANSLATOR AGREEMENT
+
+Book: ${title}
+Author / rights holder: [author]   Translator: [translator]
+Translation: from [source language] into [target language]
+
+1. Work. The translator will translate the complete book, about [number] words, faithfully and in natural, publishable [target language].
+2. Schedule. Sample chapter by [date]; full draft by [date]; corrections after editing by [date].
+3. Payment. [Fee of ₹_____ per word / ₹_____ for the book] [and / or a royalty share of __% of net royalties from the translated edition]. Payment terms: [__% on signing, __% on delivery].
+4. Rights. The translator [assigns to the author all copyright in the translation / grants the author an exclusive licence to publish the translation] in all formats, [worldwide / in India], for [the full term of copyright / __ years]. (Under Indian law, if an assignment or licence does not state its duration and territory, it is treated as 5 years and India only, so fill both in.)
+5. Credit. "Translated from the [source language] by [translator]" on the cover and title page.
+6. Editing. The author may have the translation edited; the translator will see substantial changes before publication.
+7. Originality. The translator will not use machine translation without telling the author, and confirms the translation is their own work.
+8. Cancellation. If the project is cancelled, the translator keeps payment for work done to date.
+
+Signed: Author ________  Translator ________  Date ________`:`GHOSTWRITER AGREEMENT
 
 Book: ${title}
 Client: [client]   Writer: [ghostwriter]
@@ -259,7 +274,7 @@ Client: [client]   Writer: [ghostwriter]
 8. Cancellation. If either party cancels, payment is due for work completed to date.
 
 Signed: Client ________  Writer ________  Date ________`;
-  return <main className="public-page-body"><Head title="Collaboration agreements and royalty splits." lead="Templates for co-authors, illustrators and ghostwriters, plus a calculator that splits royalties fairly."/>
+  return <main className="public-page-body"><Head title="Collaboration agreements and royalty splits." lead="Templates for co-authors, illustrators, ghostwriters and translators, plus a calculator that splits royalties fairly."/>
   <section className="panel ost-block"><p className="eyebrow">ROYALTY SPLIT</p><div className="form-grid"><Field label="Royalty to share (₹)"><input type="number" min={0} value={royalty} onChange={e=>setRoyalty(e.target.value)}/></Field></div>
   <table className="ost-table"><thead><tr><th>Name</th><th>Role</th><th>Share (%)</th><th>Amount</th><th></th></tr></thead><tbody>{people.map((p,i)=><tr key={i}><td><input value={p.name} onChange={e=>upd(i,'name',e.target.value)}/></td><td><input value={p.role} onChange={e=>upd(i,'role',e.target.value)}/></td><td><input type="number" min={0} max={100} value={p.share} onChange={e=>upd(i,'share',e.target.value)}/></td><td>{rupees(r*(Number(p.share)||0)/100)}</td><td>{people.length>1&&<button type="button" className="ost-btn" onClick={()=>setPeople(people.filter((_,j)=>j!==i))}>Remove</button>}</td></tr>)}</tbody></table>
   <div className="ost-actions"><button type="button" className="ost-btn" onClick={()=>setPeople([...people,{name:'Person '+(people.length+1),role:'Illustrator',share:'0'}])}>Add person</button><span className={total===100?'muted':'ost-error'}>Total {total}%{total!==100?' — shares should add up to 100%':''}</span></div></section>
