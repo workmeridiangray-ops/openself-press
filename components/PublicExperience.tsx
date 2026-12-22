@@ -75,16 +75,18 @@ export function BlogIndex({initialPosts}:{initialPosts?:any[]}){
 }
 // A short single line with no closing punctuation is a section title.
 function isBlogHeading(t:string){return t.length>0&&t.length<=80&&!t.includes('\n')&&!t.startsWith('•')&&!/[.!?:;,"”)\]]$/.test(t)}
+// [text](/path) or [text](https://…) inside a paragraph or list item becomes a link; everything else stays plain text.
+function blogInline(t:string){const parts:any[]=[];const re=/\[([^\]]{1,120})\]\(((?:\/|https:\/\/)[^)\s]{1,300})\)/g;let last=0,m:RegExpExecArray|null;while((m=re.exec(t))){if(m.index>last)parts.push(t.slice(last,m.index));const href=m[2];const ext=href.startsWith('https://')&&!href.startsWith('https://openshelfpress.com');parts.push(<a key={m.index} href={href} {...(ext?{target:'_blank',rel:'noopener'}:{})}>{m[1]}</a>);last=m.index+m[0].length}if(last<t.length)parts.push(t.slice(last));return parts.length===1&&typeof parts[0]==='string'?t:parts}
 // Paragraphs that start with a bullet become list items; consecutive ones share a list.
 function blogBlocks(body:string){
   const out:any[]=[];let items:string[]=[];
-  const flush=()=>{if(items.length){out.push(<ul key={'u'+out.length}>{items.map((t,i)=><li key={i}>{t}</li>)}</ul>);items=[]}};
+  const flush=()=>{if(items.length){out.push(<ul key={'u'+out.length}>{items.map((t,i)=><li key={i}>{blogInline(t)}</li>)}</ul>);items=[]}};
   String(body||'').split(/\n{2,}/).forEach(para=>{const t=para.trim();if(!t)return;
     if(t.startsWith('•')){items.push(t.replace(/^•\s*/,''));return}
     flush();
     if(/^#{2,3}\s/.test(t))out.push(<h2 key={out.length}>{t.replace(/^#+\s*/,'')}</h2>);
     else if(isBlogHeading(t))out.push(<h2 key={out.length}>{t}</h2>);
-    else out.push(<p key={out.length}>{para}</p>)});
+    else out.push(<p key={out.length}>{blogInline(para)}</p>)});
   flush();return out;
 }
 export function BlogPost({slug,initialPost}:{slug:string;initialPost?:any}){
