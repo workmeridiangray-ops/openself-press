@@ -175,5 +175,93 @@ export const GUIDES:Record<string,[string,string][]>={
 "how-to-use-readability-checker",
 "How to Use the Free Readability Checker"
 ]
+],
+"/tools/publishing-route-quiz": [
+[
+"traditional-or-self-publishing-how-to-decide",
+"Self-Publishing vs Traditional Publishing in India: Which Is Right for You?"
+],
+[
+"signs-you-should-self-publish",
+"Signs You Should Self-Publish Your Book"
+],
+[
+"vanity-publishing-how-to-spot-it",
+"Vanity Publishing: How to Spot It and Avoid It"
+],
+[
+"hybrid-publishing-explained",
+"Hybrid Publishing Explained"
+],
+[
+"how-to-use-publishing-route-quiz",
+"How to Use the Publishing Route Quiz"
+]
+],
+"/tools/publisher-comparison": [
+[
+"how-to-compare-self-publishing-companies-india",
+"How to Compare Self-Publishing Companies in India"
+],
+[
+"royalty-percentages-explained",
+"Royalty Percentages Explained: Why the Headline Number Can Mislead"
+],
+[
+"questions-to-ask-a-publisher-before-you-sign",
+"Questions to Ask a Publisher Before You Sign"
+],
+[
+"free-vs-paid-self-publishing",
+"Free vs Paid Self-Publishing: What You Get With Each"
+],
+[
+"how-to-use-publisher-comparison-tool",
+"How to Use the Publisher Comparison Tool"
+]
+],
+"/tools/publishing-timeline": [
+[
+"how-long-does-it-take-to-self-publish",
+"How Long Does It Take to Self-Publish a Book?"
+],
+[
+"book-launch-countdown-90-60-30-days",
+"Book Launch Countdown: What to Do 90, 60 and 30 Days Out"
+],
+[
+"best-time-to-launch-a-book-india",
+"Best Times of Year to Launch a Book in India"
+],
+[
+"sample-self-publishing-schedule-first-novel",
+"A Sample Self-Publishing Schedule for a First Novel"
+],
+[
+"how-to-use-publishing-timeline-planner",
+"How to Use the Publishing Timeline Planner"
+]
+],
+"/tools/where-to-sell": [
+[
+"where-to-sell-self-published-book-india",
+"Where to Sell Your Self-Published Book in India"
+],
+[
+"selling-ebooks-vs-paperbacks-india",
+"Selling Ebooks vs Paperbacks in India"
+],
+[
+"how-to-sell-books-to-schools-and-libraries",
+"How to Sell Books to Schools and Libraries in India"
+],
+[
+"selling-books-at-events-checklist",
+"Selling Books at Events: A Practical Checklist"
+],
+[
+"how-to-use-where-to-sell-tool",
+"How to Use the Where to Sell Tool"
+]
 ]
 };
