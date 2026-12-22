@@ -263,5 +263,225 @@ export const GUIDES:Record<string,[string,string][]>={
 "how-to-use-where-to-sell-tool",
 "How to Use the Where to Sell Tool"
 ]
+],
+"/tools/trim-size": [
+[
+"book-trim-sizes-explained",
+"Book Trim Sizes Explained: A5, 6×9, B5 and More"
+],
+[
+"what-size-should-my-novel-be",
+"What Size Should My Novel Be?"
+],
+[
+"size-for-workbooks-textbooks-activity-books",
+"Choosing a Size for Workbooks, Textbooks and Activity Books"
+],
+[
+"trim-bleed-margins-print-terms",
+"Trim, Bleed and Margins: Print Terms Every Author Should Know"
+],
+[
+"how-to-use-trim-size-picker",
+"How to Use the Trim Size Picker"
+]
+],
+"/tools/cover-template": [
+[
+"how-to-calculate-book-spine-width",
+"How to Calculate Your Book's Spine Width"
+],
+[
+"book-cover-design-tips-self-published",
+"Book Cover Design Tips for Self-Published Authors"
+],
+[
+"book-cover-mistakes-that-hurt-sales",
+"Book Cover Mistakes That Hurt Sales"
+],
+[
+"paperback-cover-dimensions-worked-example",
+"Paperback Cover Dimensions: A Worked Example"
+],
+[
+"how-to-use-cover-template-tool",
+"How to Use the Cover Template Tool"
+]
+],
+"/tools/book-mockup": [
+[
+"how-to-promote-your-book-with-3d-mockups",
+"How to Promote Your Book With 3D Mockups"
+],
+[
+"how-to-plan-a-cover-reveal",
+"How to Plan a Cover Reveal That Builds Excitement"
+],
+[
+"social-media-image-sizes-book-promotion",
+"Social Media Image Sizes for Book Promotion"
+],
+[
+"book-marketing-image-ideas",
+"Book Marketing Images: Ideas for Every Stage of Your Launch"
+],
+[
+"how-to-use-book-mockup-generator",
+"How to Use the Free Book Mockup Generator"
+]
+],
+"/tools/isbn": [
+[
+"how-to-get-a-free-isbn-in-india",
+"How to Get a Free ISBN in India"
+],
+[
+"isbn-explained-what-the-13-digits-mean",
+"ISBN Explained: What the 13 Digits Mean"
+],
+[
+"separate-isbn-for-ebook-and-paperback",
+"Do I Need a Separate ISBN for My Ebook and Paperback?"
+],
+[
+"isbn-barcode-mistakes-to-avoid",
+"ISBN Barcode Mistakes to Avoid on Your Back Cover"
+],
+[
+"how-to-use-isbn-barcode-tool",
+"How to Use the ISBN Check and Barcode Tool"
+]
+],
+"/tools/copyright-page": [
+[
+"what-to-put-on-a-copyright-page",
+"What to Put on a Book's Copyright Page"
+],
+[
+"copyright-for-authors-in-india",
+"Copyright for Authors in India: The Basics"
+],
+[
+"copyright-page-examples",
+"Copyright Page Examples for Novels, Memoirs and Non-Fiction"
+],
+[
+"book-disclaimers-when-you-need-one",
+"Book Disclaimers: When You Need One and What to Say"
+],
+[
+"how-to-use-copyright-page-generator",
+"How to Use the Copyright Page Generator"
+]
+],
+"/tools/manuscript-checker": [
+[
+"is-my-manuscript-ready-to-print",
+"Is My Manuscript Ready to Print? A Pre-Flight Checklist"
+],
+[
+"common-word-file-problems-book-manuscripts",
+"Common Word File Problems in Book Manuscripts"
+],
+[
+"how-to-prepare-images-for-a-printed-book",
+"How to Prepare Images for a Printed Book"
+],
+[
+"what-happens-after-you-submit-manuscript-for-printing",
+"What Happens to Your Manuscript After You Submit It for Printing"
+],
+[
+"how-to-use-manuscript-readiness-checker",
+"How to Use the Manuscript Readiness Checker"
+]
+],
+"/tools/image-dpi": [
+[
+"what-is-dpi-for-printing",
+"What Is DPI and Why Does It Matter for Printing?"
+],
+[
+"can-i-use-phone-photos-in-my-book",
+"Can I Use Phone Photos in My Book?"
+],
+[
+"image-resolution-for-book-covers",
+"Image Resolution for Book Covers"
+],
+[
+"image-permissions-which-pictures-can-i-use",
+"Image Permissions: Which Pictures Can I Use in My Book?"
+],
+[
+"how-to-use-image-dpi-checker",
+"How to Use the Image DPI Checker"
+]
+],
+"/calculator": [
+[
+"how-to-price-your-self-published-book-india",
+"How to Price Your Self-Published Book in India"
+],
+[
+"what-is-mrp-on-a-book",
+"What Is MRP on a Book and Who Sets It?"
+],
+[
+"paperback-pricing-examples-by-page-count",
+"Paperback Pricing Examples by Page Count"
+],
+[
+"how-much-do-authors-earn-per-book-india",
+"How Much Do Authors Earn Per Book in India?"
+],
+[
+"how-to-use-mrp-royalty-calculator",
+"How to Use the MRP and Royalty Calculator"
+]
+],
+"/tools/author-copies": [
+[
+"how-many-author-copies-should-i-order",
+"How Many Author Copies Should I Order?"
+],
+[
+"print-on-demand-vs-offset-printing",
+"Print on Demand vs Offset Printing: Which Is Right for You?"
+],
+[
+"shipping-books-in-india-for-authors",
+"Shipping Books in India: What Authors Should Know"
+],
+[
+"author-copy-cost-examples",
+"Author Copy Cost Examples: Small, Medium and Large Orders"
+],
+[
+"how-to-use-author-copy-calculator",
+"How to Use the Author Copy Cost Calculator"
+]
+],
+"/tools/break-even": [
+[
+"how-many-books-to-break-even",
+"How Many Books Do I Need to Sell to Break Even?"
+],
+[
+"self-publishing-budget-where-to-spend",
+"Self-Publishing Budget: Where to Spend and Where to Save"
+],
+[
+"is-self-publishing-profitable-india",
+"Is Self-Publishing Profitable in India?"
+],
+[
+"break-even-examples-for-different-books",
+"Break-Even Examples for Different Kinds of Books"
+],
+[
+"how-to-use-break-even-calculator",
+"How to Use the Break-Even Calculator"
+]
 ]
 };
