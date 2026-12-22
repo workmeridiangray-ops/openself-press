@@ -368,3 +368,4 @@ body:not(.crm-mode) .ost-app .ost-poster h1{font-size:34px;margin:0;color:inheri
 .osp-lib{background:#f4f2ed;box-shadow:0 0 0 100vmax #f4f2ed;clip-path:inset(0 -100vmax)}
 .osp-lib .lib-search input[type="search"]{border:0 none!important;border-radius:0!important;background:transparent!important;padding:0!important;margin:0!important;height:auto!important;min-height:0!important}.osp-lib .lib-search input[type="search"]::-webkit-search-cancel-button{cursor:pointer}.lib-searchhelp{align-items:baseline}
 #collections{scroll-margin-top:90px}
+body:not(.crm-mode) main.osp-lib .lib-search input:not([type=checkbox]):not([type=radio]):not([type=range]){border:0 none!important;border-radius:0!important;background:transparent!important;min-height:0!important;padding:0!important;margin:0!important;box-shadow:none!important}
