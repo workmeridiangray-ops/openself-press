@@ -503,7 +503,7 @@ export const GUIDES:Record<string,[string,string][]>={
 ],
 [
 "how-to-use-royalty-tax-estimator",
-"How to Use the Royalty Tax Estimator"
+"How to Use the TDS on Royalty Tool"
 ]
 ],
 "/tools/blurb-builder": [
@@ -658,6 +658,292 @@ export const GUIDES:Record<string,[string,string][]>={
 [
 "how-to-use-book-fairs-list",
 "How to Use the Book Fairs and Festivals List"
+]
+],
+"/tools/book-gift-finder": [
+[
+"how-to-choose-a-book-as-a-gift",
+"How to Choose a Book as a Gift"
+],
+[
+"book-gift-ideas-for-festivals",
+"Book Gift Ideas for Diwali and Other Festivals"
+],
+[
+"why-gift-books-by-independent-authors",
+"Why Gift Books by Independent Authors?"
+],
+[
+"book-gift-ideas-for-children-by-age",
+"Book Gift Ideas for Children by Age"
+],
+[
+"how-to-use-book-gift-finder",
+"How to Use the Book Gift Finder"
+]
+],
+"/tools/isbn-lookup": [
+[
+"how-to-find-a-book-by-isbn",
+"How to Find a Book by ISBN"
+],
+[
+"why-is-my-book-not-showing-in-isbn-searches",
+"Why Is My Book Not Showing Up in ISBN Searches?"
+],
+[
+"book-metadata-consistent-details",
+"Book Metadata: Why Consistent Details Help Readers Find You"
+],
+[
+"how-libraries-use-isbns",
+"How Libraries Use ISBNs"
+],
+[
+"how-to-use-isbn-lookup",
+"How to Use the ISBN Lookup"
+]
+],
+"/tools/reading-challenge": [
+[
+"how-to-read-more-books-this-year",
+"How to Read More Books This Year"
+],
+[
+"reading-challenge-ideas",
+"Reading Challenge Ideas for 2027"
+],
+[
+"how-to-start-a-book-club",
+"How to Start a Book Club"
+],
+[
+"reading-habits-for-children",
+"Reading Habits for Children: How Families Can Help"
+],
+[
+"how-to-use-reading-challenge-tracker",
+"How to Use the Reading Challenge Tracker"
+]
+],
+"/tools/reading-time": [
+[
+"how-long-does-it-take-to-read-a-book",
+"How Long Does It Take to Read a Book?"
+],
+[
+"what-is-an-average-reading-speed",
+"What Is an Average Reading Speed?"
+],
+[
+"reading-time-for-authors-chapter-length",
+"Reading Time for Authors: Planning Chapter Length"
+],
+[
+"audiobook-length-how-many-hours",
+"Audiobook Length: How Many Hours Is My Book?"
+],
+[
+"how-to-use-reading-time-calculator",
+"How to Use the Reading Time Calculator"
+]
+],
+"/tools/worksheet-maker": [
+[
+"free-printable-maths-worksheets",
+"Free Printable Maths Worksheets: How to Make Your Own"
+],
+[
+"handwriting-practice-sheets",
+"Handwriting Practice Sheets for Young Children"
+],
+[
+"fill-in-the-blanks-and-matching-worksheets",
+"Fill-in-the-Blanks and Matching Worksheets for Any Subject"
+],
+[
+"turn-worksheets-into-a-published-workbook",
+"How to Turn Your Worksheets Into a Published Workbook"
+],
+[
+"how-to-use-worksheet-maker",
+"How to Use the Free Worksheet Maker"
+]
+],
+"/tools/question-paper": [
+[
+"how-to-make-a-question-paper",
+"How to Make a Question Paper: A Guide for Teachers"
+],
+[
+"writing-good-multiple-choice-questions",
+"Writing Good Multiple-Choice Questions"
+],
+[
+"sample-question-paper-format",
+"Sample Question Paper Format for School Exams"
+],
+[
+"publishing-a-question-bank-or-exam-guide",
+"Publishing a Question Bank or Exam Guide"
+],
+[
+"how-to-use-question-paper-builder",
+"How to Use the Question Paper Builder"
+]
+],
+"/tools/lesson-plan": [
+[
+"5e-lesson-plan-model-explained",
+"The 5E Lesson Plan Model Explained"
+],
+[
+"writing-learning-objectives",
+"Writing Learning Objectives That Work"
+],
+[
+"sample-5e-lesson-plan-photosynthesis",
+"Sample 5E Lesson Plan: Plants and Photosynthesis"
+],
+[
+"publishing-teaching-resources",
+"From Lesson Plans to a Teacher's Guide: Publishing Your Teaching Resources"
+],
+[
+"how-to-use-lesson-plan-builder",
+"How to Use the Lesson Plan Builder"
+]
+],
+"/tools/school-book-planner": [
+[
+"how-to-publish-a-school-textbook-india",
+"How to Publish a School Textbook or Workbook in India"
+],
+[
+"planning-page-count-for-a-workbook",
+"Planning Page Count for a Workbook"
+],
+[
+"selling-workbooks-to-schools-and-coaching-centres",
+"Selling Workbooks to Schools and Coaching Centres"
+],
+[
+"coaching-guide-publishing-for-tutors",
+"Coaching Guide Publishing: A Plan for Tutors"
+],
+[
+"how-to-use-school-book-planner",
+"How to Use the School Book Planner"
+]
+],
+"/tools/citation-generator": [
+[
+"apa-mla-chicago-which-citation-style",
+"APA, MLA and Chicago: Which Citation Style Should I Use?"
+],
+[
+"how-to-cite-a-book-apa-mla-chicago",
+"How to Cite a Book in APA, MLA and Chicago"
+],
+[
+"citation-mistakes",
+"Citation Mistakes Students and Authors Make"
+],
+[
+"what-is-a-doi",
+"What Is a DOI and How Do I Use It in Citations?"
+],
+[
+"how-to-use-citation-generator",
+"How to Use the Citation Generator"
+]
+],
+"/tools/isbn-issn-doi": [
+[
+"isbn-vs-issn-vs-doi",
+"ISBN vs ISSN vs DOI: What Is the Difference?"
+],
+[
+"how-to-get-an-issn-in-india",
+"How to Get an ISSN in India"
+],
+[
+"conference-proceedings-and-edited-volumes-isbn",
+"Do Conference Proceedings and Edited Volumes Need an ISBN?"
+],
+[
+"predatory-journals-warning-signs",
+"Predatory Journals and Publishers: Warning Signs"
+],
+[
+"how-to-use-isbn-issn-doi-guide",
+"How to Use the ISBN, ISSN or DOI Guide"
+]
+],
+"/tools/academic-proposal": [
+[
+"how-to-write-an-academic-book-proposal",
+"How to Write an Academic Book Proposal"
+],
+[
+"academic-publishing-in-india-options",
+"Academic Publishing in India: Options for Researchers"
+],
+[
+"identifying-competing-titles-for-book-proposal",
+"How to Identify Competing Titles for Your Book Proposal"
+],
+[
+"chapter-outline-for-non-fiction-proposal",
+"Writing a Chapter Outline for a Non-Fiction Proposal"
+],
+[
+"how-to-use-academic-proposal-builder",
+"How to Use the Academic Book Proposal Builder"
+]
+],
+"/tools/thesis-to-book": [
+[
+"how-to-turn-your-phd-thesis-into-a-book",
+"How to Turn Your PhD Thesis Into a Book"
+],
+[
+"cutting-the-literature-review",
+"Cutting the Literature Review: Thesis to Book Advice"
+],
+[
+"publishing-thesis-in-university-repository",
+"Can I Publish My Thesis if It Is in a University Repository?"
+],
+[
+"thesis-vs-book-comparison",
+"Thesis vs Book: A Side-by-Side Comparison"
+],
+[
+"how-to-use-thesis-to-book-checklist",
+"How to Use the Thesis to Book Checklist"
+]
+],
+"/tools/business-book-planner": [
+[
+"why-business-owners-should-write-a-book",
+"Why Every Business Owner Should Consider Writing a Book"
+],
+[
+"how-to-structure-a-business-book",
+"How to Structure a Business Book"
+],
+[
+"using-your-book-to-win-clients",
+"Using Your Book to Win Clients"
+],
+[
+"business-book-ideas-by-profession",
+"Business Book Ideas by Profession"
+],
+[
+"how-to-use-business-book-planner",
+"How to Use the Business Book Planner"
 ]
 ]
 };
