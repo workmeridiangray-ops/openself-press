@@ -1,6 +1,6 @@
 'use client';
 import React,{useMemo,useState} from 'react';
-import {Field,Cta,Related,Head,Notes,CopyButton,PrintButton,useLocal,rupees} from './shared';
+import {Field,Cta,Related,Head,Notes,CopyButton,PrintButton,useLocal,rupees,BackupButtons} from './shared';
 
 const Src=({href,children}:{href:string,children:React.ReactNode})=><a href={href} target="_blank" rel="noopener">{children}</a>;
 const NotAdvice=()=><p className="muted">This is general information for authors in India, not legal advice. For a specific contract or dispute, speak to a lawyer.</p>;
@@ -9,7 +9,7 @@ const NotAdvice=()=><p className="muted">This is general information for authors
 function TickList({storeKey,groups}:{storeKey:string,groups:{title:string,items:[string,React.ReactNode][]}[]}){
   const [done,setDone]=useLocal<string[]>(storeKey,[]);const total=groups.reduce((a,g)=>a+g.items.length,0);const n=done.length;
   const toggle=(id:string)=>setDone(done.includes(id)?done.filter(x=>x!==id):[...done,id]);
-  return <><section className="panel ost-block"><p className="eyebrow">YOUR PROGRESS</p><h2>{n} of {total} done</h2><div className="ost-progress"><span style={{width:`${Math.round(n/total*100)}%`}}/></div></section>
+  return <><section className="panel ost-block"><p className="eyebrow">YOUR PROGRESS</p><h2>{n} of {total} done</h2><div className="ost-progress"><span style={{width:`${Math.round(n/total*100)}%`}}/></div><div className="ost-actions"><BackupButtons keys={[storeKey]} name={storeKey}/></div></section>
   {groups.map(g=><section className="panel ost-block" key={g.title}><h2>{g.title}</h2><ul className="ost-ticks">{g.items.map(([id,body])=><li key={id}><label className="ost-check"><input type="checkbox" checked={done.includes(id)} onChange={()=>toggle(id)}/><span>{body}</span></label></li>)}</ul></section>)}</>;
 }
 
@@ -45,6 +45,8 @@ export function LegalChecklist(){
     {title:'Agreements',items:[
       ['contract',<><strong>Publishing contract.</strong> Read it fully before you sign: rights, term, territory, royalty base and how to leave. <a href="/tools/contract-checker">Run it through the red-flag checker</a>.</>],
       ['collab',<><strong>Co-authors, illustrators and ghostwriters.</strong> Put credit, ownership and royalty splits in writing before the work starts. <a href="/tools/collaboration-agreements">Use our templates</a>.</>],
+      ['assign',<><strong>Rights in writing, with duration and territory.</strong> Any assignment or licence of copyright must be in writing. If it leaves out how long or where, Indian law treats it as 5 years and India only.</>],
+      ['pen',<><strong>Pen names.</strong> Copyright in a book published under a pen name lasts 60 years from publication, not the author's life plus 60, unless the author's identity is disclosed. Registering copyright in your real name fixes this. <a href="/tools/pen-name">More on pen names</a>.</>],
     ]},
   ]}/>
   <Notes title="About this checklist"><NotAdvice/></Notes>
@@ -60,7 +62,7 @@ const FLAGS:{id:string,title:string,re:RegExp,why:string,ask:string}[]=[
   {id:'exclusive',title:'Exclusive rights',re:/\bexclusiv/i,why:'You may not be able to publish the same book anywhere else, including ebooks or other countries.',ask:'Ask exactly which formats and places are exclusive, and for how long.'},
   {id:'territory',title:'Worldwide territory',re:/(throughout the (world|universe)|worldwide|world rights|all territories)/i,why:'One company controls the book everywhere, even where it does not sell it.',ask:'Limit the territory to where they actually distribute.'},
   {id:'subsidiary',title:'Subsidiary rights (film, audio, translation)',re:/(subsidiary rights|film|motion picture|television|audio ?book|audio rights|translation rights|dramati[sz]ation|merchandis)/i,why:'These can be worth more than the book. Signing them away by default is common in weak contracts.',ask:'Keep subsidiary rights, or agree a fair split for each one in writing.'},
-  {id:'option',title:'Option or first refusal on your next book',re:/(option|first refusal|right of first|next work|subsequent work)/i,why:'You may have to offer your next book to them first, on their terms.',ask:'Remove it, or limit it to a short time and the same series.'},
+  {id:'option',title:'Option or first refusal on your next book',re:/(option (on|to publish|period|clause|for)|first refusal|right of first (look|negotiation|refusal)|next (book|work)|subsequent (book|work))/i,why:'You may have to offer your next book to them first, on their terms.',ask:'Remove it, or limit it to a short time and the same series.'},
   {id:'royalty',title:'Royalty base',re:/(net (receipts|revenue|profit|proceeds|income)|after deduct|less (the )?cost|profit share)/i,why:'Royalties on "net" amounts can shrink after deductions you cannot see.',ask:'Ask for a worked example with real numbers and a list of every deduction.'},
   {id:'fees',title:'Fees you pay',re:/(publishing fee|package fee|author shall pay|author will pay|payable by the author|registration fee|processing fee|setup fee|non[- ]refundable)/i,why:'Upfront fees are normal for paid services, but not for a "traditional" deal.',ask:'Get a written list of exactly what each fee buys.'},
   {id:'buyback',title:'Buying your own copies',re:/(purchase .{0,30}copies|buy .{0,30}copies|minimum (order|purchase)|author copies at)/i,why:'Forced purchases are a classic vanity-press trick.',ask:'Remove any minimum purchase and check the author-copy price.'},
@@ -73,9 +75,10 @@ export function ContractChecker(){
   const [text,setText]=useState('');
   const found=useMemo(()=>{if(text.trim().length<40)return [];const sentences=text.replace(/\s+/g,' ').split(/(?<=[.;:])\s+(?=[A-Z0-9(])/);return FLAGS.map(f=>({...f,hits:sentences.filter(s=>f.re.test(s)).slice(0,3)})).filter(f=>f.hits.length)},[text]);
   const missingExit=text.trim().length>200&&!found.some(f=>f.id==='termination');
+  const assignNoScope=found.some(f=>f.id==='assign')&&!/(years?|term of copyright|perpetu)/i.test(text)&&!/(territor|world|india)/i.test(text);
   return <main className="public-page-body"><Head title="Publishing contract red-flag checker." lead="Paste a publishing contract to highlight the clauses authors most often regret: rights term, exclusivity, subsidiary rights, options, royalty base, fees and copyright transfer. Nothing is uploaded."/>
   <section className="panel ost-block"><Field label="Contract text"><textarea rows={12} value={text} onChange={e=>setText(e.target.value)} placeholder="Paste the full agreement here…"/></Field></section>
-  {text.trim().length>=40&&<section className="panel ost-block"><p className="eyebrow">WHAT WE FOUND</p><h2>{found.length?`${found.length} clause type${found.length>1?'s':''} worth a closer look`:'No common red-flag wording found'}</h2>{missingExit&&<p className="ost-warn">We could not find any termination or rights-reversion wording. Ask how you can leave and get your rights back.</p>}
+  {text.trim().length>=40&&<section className="panel ost-block"><p className="eyebrow">WHAT WE FOUND</p><h2>{found.length?`${found.length} clause type${found.length>1?'s':''} worth a closer look`:'No common red-flag wording found'}</h2>{assignNoScope&&<p className="ost-warn">The contract transfers copyright but we could not find a duration or territory. Under Section 19 of the Copyright Act, that defaults to 5 years and India only, which may not be what either side intends. Ask for both to be written in.</p>}{missingExit&&<p className="ost-warn">We could not find any termination or rights-reversion wording. Ask how you can leave and get your rights back.</p>}
     {found.map(f=><article className="ost-flag" key={f.id}><h3>{f.title}</h3><p>{f.why}</p>{f.hits.map((h,i)=><blockquote key={i}>{h.length>320?h.slice(0,320)+'…':h}</blockquote>)}<p><strong>What to ask:</strong> {f.ask}</p></article>)}</section>}
   <Notes title="How to use this"><p>This tool looks for common wording, so it can miss clauses phrased differently and can flag harmless ones. Read every clause yourself, and ask the publisher to explain anything unclear in writing. Our <a href="/blog/questions-to-ask-a-publisher-before-you-sign">questions to ask before you sign</a> help.</p><NotAdvice/></Notes>
   <Cta title="Our terms are short" body="With free publishing you keep your copyright and receive 100% of what's left after each store's charges." href="/terms" label="Read our terms"/>
@@ -225,7 +228,7 @@ Parties: ${names}
 6. Deadlines. Each party will deliver their chapters by [date].
 7. If a party leaves. The remaining parties may complete the book; credit and shares will be adjusted fairly in writing.
 8. Future editions, translations and adaptations need the agreement of all parties.
-9. Disputes will first be discussed in good faith; if unresolved, [mediation / courts of city].
+9. Disputes will first be discussed in good faith; if unresolved, [mediation / courts of city]. This agreement is governed by the laws of India.
 
 Signed: ${people.map(p=>`\n${p.name} ________  Date ________`).join('')}`:t==='illustrator'?`ILLUSTRATOR AGREEMENT
 
@@ -236,7 +239,7 @@ Author: [author]   Illustrator: [illustrator]
 2. Schedule. Sketches by [date]; final art by [date]. Up to [two] rounds of changes are included.
 3. Files. Final art delivered at 300 DPI at print size, with bleed, as [format].
 4. Payment. [Fee of ₹_____ / royalty share of __%]. Payment terms: [__% on signing, __% on delivery].
-5. Rights. The illustrator grants the author the right to use the illustrations in all editions of the book and its promotion, [worldwide / in India], [exclusively / non-exclusively]. The illustrator keeps copyright [and may show the work in their portfolio].
+5. Rights. The illustrator grants the author a licence to use the illustrations in all editions and formats of the book and its promotion, [worldwide / in India], [exclusively / non-exclusively], for [the full term of copyright / __ years]. The illustrator keeps copyright [and may show the work in their portfolio]. (Under Indian law, if a licence or assignment does not state its duration and territory, it is treated as 5 years and India only, so fill both in.)
 6. Credit. "Illustrated by [illustrator]" on the cover/title page and copyright page.
 7. Originality. The illustrator confirms the work is original and does not copy anyone else's.
 8. Cancellation. If the project is cancelled, the illustrator keeps payment for work done to date.
@@ -249,7 +252,7 @@ Client: [client]   Writer: [ghostwriter]
 1. Work. The writer will write a manuscript of about [number] words based on interviews and material from the client.
 2. Schedule. Outline by [date]; first draft by [date]; up to [two] rounds of revisions.
 3. Fee. ₹_____, paid [__% on signing, __% on draft, __% on final].
-4. Ownership. On full payment, the writer assigns all copyright in the manuscript to the client.
+4. Ownership. On full payment, the writer assigns to the client all copyright in the manuscript, in all languages, formats and media, worldwide, for the full term of copyright. This assignment is made in writing under Section 19 of the Copyright Act, 1957.
 5. Credit. The writer [will not be credited / will be credited as "with [name]"].
 6. Confidentiality. The writer will keep the client's material and the arrangement confidential.
 7. Accuracy. The client is responsible for the accuracy of facts they supply.
@@ -261,7 +264,7 @@ Signed: Client ________  Writer ________  Date ________`;
   <table className="ost-table"><thead><tr><th>Name</th><th>Role</th><th>Share (%)</th><th>Amount</th><th></th></tr></thead><tbody>{people.map((p,i)=><tr key={i}><td><input value={p.name} onChange={e=>upd(i,'name',e.target.value)}/></td><td><input value={p.role} onChange={e=>upd(i,'role',e.target.value)}/></td><td><input type="number" min={0} max={100} value={p.share} onChange={e=>upd(i,'share',e.target.value)}/></td><td>{rupees(r*(Number(p.share)||0)/100)}</td><td>{people.length>1&&<button type="button" className="ost-btn" onClick={()=>setPeople(people.filter((_,j)=>j!==i))}>Remove</button>}</td></tr>)}</tbody></table>
   <div className="ost-actions"><button type="button" className="ost-btn" onClick={()=>setPeople([...people,{name:'Person '+(people.length+1),role:'Illustrator',share:'0'}])}>Add person</button><span className={total===100?'muted':'ost-error'}>Total {total}%{total!==100?' — shares should add up to 100%':''}</span></div></section>
   <section className="panel ost-block"><div className="form-grid"><Field label="Template"><select value={t} onChange={e=>setT(e.target.value as any)}>{Object.entries(TEMPLATES).map(([v,l])=><option key={v} value={v}>{l}</option>)}</select></Field><Field label="Book title"><input value={book} onChange={e=>setBook(e.target.value)}/></Field></div><pre className="ost-letter">{text}</pre><div className="ost-actions"><CopyButton text={text} label="Copy template"/><PrintButton/></div></section>
-  <Notes title="Before you sign"><ul><li>These are starting templates, not legal advice. Fill every bracket, and have a lawyer review anything involving large sums.</li><li>Agree splits before the work starts. Most disputes begin with nothing in writing.</li><li>Our author dashboard can show each contributor's share once the book is published.</li></ul></Notes>
+  <Notes title="Before you sign"><ul><li>These are starting templates, not legal advice. Fill every bracket, and have a lawyer review anything involving large sums.</li><li>Under the Copyright Act, any transfer or licence of copyright must be in writing and should state the rights, the duration and the territory. Where duration is not stated it is treated as 5 years, and where territory is not stated, India only. Rights not used within a year of an assignment can lapse unless the agreement says otherwise.</li><li>Agreements in India may need to be printed on stamp paper or e-stamped under your state's stamp law to be admissible in court. Check the rate for your state.</li><li>Agree splits before the work starts. Most disputes begin with nothing in writing.</li><li>Our author dashboard can show each contributor's share once the book is published.</li></ul></Notes>
   <Related skip="/tools/collaboration-agreements"/></main>;
 }
 

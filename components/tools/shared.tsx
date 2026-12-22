@@ -25,6 +25,13 @@ export function estimatePrint(size:Size,pages:number,copies=1){
   try{return printCost({size,paper:'Standard book paper',gsm:70,blackPages:pages%2?pages+1:pages,colourPages:0,lamination:'Matte',unitWeightGrams:1,approved:true},copies).unitPaise}catch{return null}
 }
 export function downloadBlob(data:BlobPart,name:string,type:string){const url=URL.createObjectURL(new Blob([data],{type}));const a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500)}
+/** Download or restore what a tool saved in this browser, so it survives clearing data or moving device. */
+export function BackupButtons({keys,name}:{keys:string[],name:string}){
+  const save=()=>{const o:Record<string,unknown>={};for(const k of keys){try{const v=window.localStorage.getItem(k);if(v!=null)o[k]=JSON.parse(v)}catch{}}downloadBlob(JSON.stringify({tool:name,saved:new Date().toISOString(),data:o},null,1),`${name}-backup.json`,'application/json')};
+  const load=(f?:File)=>{if(!f)return;f.text().then(t=>{try{const j=JSON.parse(t);const d=j.data||{};let n=0;for(const k of keys)if(k in d){window.localStorage.setItem(k,JSON.stringify(d[k]));n++}if(!n){alert('This backup is for a different tool.');return}window.location.reload()}catch{alert('This file is not a valid backup.')}})};
+  return <span className="ost-backup"><button type="button" className="ost-btn" onClick={save}>Download backup</button><label className="ost-btn">Restore backup<input type="file" accept="application/json,.json" hidden onChange={e=>load(e.target.files?.[0])}/></label></span>;
+}
+
 export function useLocal<T>(key:string,initial:T):[T,(v:T)=>void]{
   const [v,setV]=useState<T>(initial);
   useEffect(()=>{try{const s=window.localStorage.getItem(key);if(s)setV(JSON.parse(s))}catch{}},[key]);
