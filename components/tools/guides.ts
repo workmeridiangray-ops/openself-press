@@ -483,5 +483,181 @@ export const GUIDES:Record<string,[string,string][]>={
 "how-to-use-break-even-calculator",
 "How to Use the Break-Even Calculator"
 ]
+],
+"/tools/royalty-tax": [
+[
+"do-authors-pay-tax-on-royalties-india",
+"Do Authors Pay Tax on Royalties in India?"
+],
+[
+"record-keeping-for-authors",
+"Record-Keeping for Authors: Tracking Royalties and Expenses"
+],
+[
+"gst-and-books-in-india",
+"GST and Books in India: What Self-Published Authors Should Know"
+],
+[
+"royalty-tax-examples",
+"Royalty Tax Examples: Salaried Author vs Full-Time Writer"
+],
+[
+"how-to-use-royalty-tax-estimator",
+"How to Use the Royalty Tax Estimator"
+]
+],
+"/tools/blurb-builder": [
+[
+"how-to-write-a-book-blurb-that-sells",
+"How to Write a Book Blurb That Sells"
+],
+[
+"book-blurb-examples-by-genre",
+"Book Blurb Examples by Genre"
+],
+[
+"blurb-mistakes-that-stop-readers-buying",
+"Blurb Mistakes That Stop Readers Buying"
+],
+[
+"writing-book-description-for-online-stores",
+"Writing a Book Description for Online Stores"
+],
+[
+"how-to-use-book-blurb-builder",
+"How to Use the Book Blurb Builder"
+]
+],
+"/tools/author-bio": [
+[
+"how-to-write-an-author-bio",
+"How to Write an Author Bio (Even for Your First Book)"
+],
+[
+"author-bio-examples",
+"Author Bio Examples for Fiction and Non-Fiction"
+],
+[
+"author-bio-mistakes-to-avoid",
+"Author Bio Mistakes to Avoid"
+],
+[
+"building-author-brand-social-media-india",
+"Building an Author Brand on Social Media in India"
+],
+[
+"how-to-use-author-bio-writer",
+"How to Use the Author Bio Writer"
+]
+],
+"/tools/launch-plan": [
+[
+"how-to-launch-a-self-published-book-india",
+"How to Launch a Self-Published Book in India"
+],
+[
+"free-book-marketing-ideas",
+"Free Book Marketing Ideas That Actually Work"
+],
+[
+"book-launch-event-ideas",
+"Book Launch Event Ideas: Online and In Person"
+],
+[
+"what-to-do-when-your-book-is-not-selling",
+"What to Do When Your Book Is Not Selling"
+],
+[
+"how-to-use-book-launch-plan-builder",
+"How to Use the Book Launch Plan Builder"
+]
+],
+"/tools/quote-card": [
+[
+"how-to-use-book-quotes-to-promote-your-book",
+"How to Use Book Quotes to Promote Your Book"
+],
+[
+"can-i-quote-other-books-in-my-book",
+"Can I Quote Other Books in My Own Book?"
+],
+[
+"instagram-ideas-for-authors",
+"Instagram Ideas for Authors: 30 Post Ideas"
+],
+[
+"quote-card-design-tips",
+"Quote Card Design Tips for Authors"
+],
+[
+"how-to-use-quote-card-maker",
+"How to Use the Quote Card Maker"
+]
+],
+"/tools/qr-code": [
+[
+"qr-codes-for-authors",
+"QR Codes for Authors: 10 Clever Uses"
+],
+[
+"adding-qr-codes-inside-a-printed-book",
+"Adding QR Codes Inside a Printed Book"
+],
+[
+"qr-code-mistakes",
+"QR Code Mistakes That Stop People Scanning"
+],
+[
+"upi-qr-codes-to-sell-books-at-events",
+"Using UPI QR Codes to Sell Books at Events"
+],
+[
+"how-to-use-qr-code-maker",
+"How to Use the QR Code Maker"
+]
+],
+"/tools/review-requests": [
+[
+"how-to-get-reviews-for-self-published-book",
+"How to Get Reviews for a Self-Published Book"
+],
+[
+"how-to-handle-a-bad-book-review",
+"How to Handle a Bad Book Review"
+],
+[
+"review-request-email-examples",
+"Review Request Email Examples"
+],
+[
+"bookstagrammers-and-book-bloggers-india",
+"Working With Bookstagrammers and Book Bloggers in India"
+],
+[
+"how-to-use-review-request-templates",
+"How to Use the Review Request Templates"
+]
+],
+"/tools/book-fairs": [
+[
+"major-book-fairs-and-literature-festivals-india",
+"Major Book Fairs and Literature Festivals in India"
+],
+[
+"how-to-get-a-stall-at-a-book-fair",
+"How to Get a Stall at a Book Fair as a Self-Published Author"
+],
+[
+"how-to-get-invited-to-speak-at-literature-festival",
+"How to Get Invited to Speak at a Literature Festival"
+],
+[
+"book-fair-checklist-for-authors",
+"Book Fair Checklist for Authors"
+],
+[
+"how-to-use-book-fairs-list",
+"How to Use the Book Fairs and Festivals List"
+]
 ]
 };
