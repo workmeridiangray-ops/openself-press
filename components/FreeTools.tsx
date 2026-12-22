@@ -8,9 +8,15 @@ import {TrimSize,CoverTemplate,BookMockup,ManuscriptChecker,ImageDpi} from './to
 import {PublisherComparison,PublishingTimeline,WhereToSell,AuthorCopies,BreakEven,RoyaltyTax} from './tools/decide';
 import {BlurbBuilder,AuthorBio,LaunchPlan,QuoteCard,QrCode,ReviewRequests,BookFairs} from './tools/market';
 import {GiftFinder,IsbnLookup,ReadingChallenge,ReadingTime} from './tools/readers';
+import {WordToEpub,EpubChecker,PdfChecker,FontConverter,TypographyCleaner,CoverResizer} from './tools/convert';
+import {LegalChecklist,ContractChecker,VanityChecker,PermissionLetter,AiDisclosure,CopyrightRegistration,CollabAgreements,AccessibilityChecklist} from './tools/legal';
+import {PublisherDirectory,EbookPlatforms,PodVsOffset,PenName,MetadataBuilder,PriceConverter,SellSheet,PressRelease,Bookmarks,SalesTracker,LiteraryAwards,AudiobookPlanner,TranslationPlanner,PersonalChecklist} from './tools/extra';
 import {WorksheetMaker,QuestionPaper,LessonPlan,SchoolBookPlanner,CitationGenerator,IsbnIssnDoi,AcademicProposal,ThesisToBook,BusinessBookPlanner} from './tools/branches';
 
 const ROUTES:Record<string,()=>React.ReactElement>={
+  'word-to-epub':WordToEpub,'epub-checker':EpubChecker,'pdf-checker':PdfChecker,'font-converter':FontConverter,'typography-cleaner':TypographyCleaner,'cover-resizer':CoverResizer,
+  'legal-checklist':LegalChecklist,'contract-checker':ContractChecker,'is-this-publisher-legit':VanityChecker,'permission-letter':PermissionLetter,'ai-disclosure':AiDisclosure,'copyright-registration':CopyrightRegistration,'collaboration-agreements':CollabAgreements,'ebook-accessibility':AccessibilityChecklist,
+  'publisher-directory':PublisherDirectory,'ebook-platforms':EbookPlatforms,'pod-vs-offset':PodVsOffset,'pen-name':PenName,'metadata-builder':MetadataBuilder,'price-converter':PriceConverter,'sell-sheet':SellSheet,'press-release':PressRelease,'bookmarks-posters':Bookmarks,'sales-tracker':SalesTracker,'literary-awards':LiteraryAwards,'audiobook-planner':AudiobookPlanner,'translation-planner':TranslationPlanner,'publishing-checklist':PersonalChecklist,
   'words-to-pages':WordsToPages,'publishing-route-quiz':RouteQuiz,'isbn':IsbnTools,'copyright-page':CopyrightPage,'book-templates':BookTemplates,
   'writing-planner':WritingPlanner,'book-length':BookLength,'title-generator':TitleGenerator,'writing-prompts':WritingPrompts,'picture-book-planner':PictureBookPlanner,'readability':Readability,
   'trim-size':TrimSize,'cover-template':CoverTemplate,'book-mockup':BookMockup,'manuscript-checker':ManuscriptChecker,'image-dpi':ImageDpi,

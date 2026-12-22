@@ -1,7 +1,7 @@
 'use client';
 import {GUIDES} from './guides';
 import React,{useEffect,useState} from 'react';
-import {ArrowRight,Copy,Check,Printer,Calculator,BookOpen,Barcode,FileText,Compass,Download,Scale,Ruler,Box,Search,Target,Gift,PencilRuler,Truck,LayoutTemplate,PenLine,UserRound,Lightbulb,Baby,CalendarDays,Megaphone,Quote,FileCheck,ImageIcon,BookMarked,Fingerprint,Landmark,CalendarRange,Trophy,ClipboardList,School,Ruler as RulerIcon,Sparkles,Glasses,Coins,Store,QrCode,Mail,GraduationCap,ScrollText,Briefcase,Clock} from 'lucide-react';
+import {ArrowRight,Copy,Check,Printer,Calculator,BookOpen,Barcode,FileText,Compass,Download,Scale,Ruler,Box,Search,Target,Gift,PencilRuler,Truck,LayoutTemplate,PenLine,UserRound,Lightbulb,Baby,CalendarDays,Megaphone,Quote,FileCheck,ImageIcon,BookMarked,Fingerprint,Landmark,CalendarRange,Trophy,ClipboardList,School,Ruler as RulerIcon,Sparkles,Glasses,Coins,Store,QrCode,Mail,GraduationCap,ScrollText,Briefcase,Clock,Languages,ShieldCheck,Type,Award,Headphones,Bookmark,Globe,Tags,Handshake,Bot,ListChecks,Newspaper,FileSearch,Building2,Tablet,Accessibility,Feather,Images,TrendingUp,FileWarning,BadgeCheck,Copyright,BookType,FileCheck2,Scale as ScaleIcon} from 'lucide-react';
 import {printCost} from '../../lib/printing-contract';
 
 export const inr=(paise:number)=>new Intl.NumberFormat('en-IN',{style:'currency',currency:'INR',maximumFractionDigits:2}).format(paise/100);
@@ -41,7 +41,7 @@ export function Head({eyebrow='FREE TOOL',title,lead}:{eyebrow?:string,title:str
 export function Notes({title,children}:{title:string,children:React.ReactNode}){return <section className="ost-notes ost-noprint"><h2>{title}</h2>{children}</section>}
 
 export type Tool={href:string,title:string,blurb:string,Icon:any,cat:string};
-export const CATS=['Plan and write','Decide how to publish','Prepare your book','Price and earn','Market your book','For readers','Teachers and schools','Academic and business authors'];
+export const CATS=['Plan and write','Decide how to publish','Prepare your book','Convert and check files','Legal and rights','Price and earn','Market your book','For readers','Teachers and schools','Academic and business authors'];
 export const TOOLS:Tool[]=[
   // Plan and write
   {cat:'Plan and write',href:'/tools/words-to-pages',title:'Words to pages & print cost',blurb:'Turn your word count into pages, spine width and a print cost in rupees.',Icon:BookOpen},
@@ -57,6 +57,10 @@ export const TOOLS:Tool[]=[
   {cat:'Decide how to publish',href:'/tools/publisher-comparison',title:'Publisher cost comparison',blurb:'Open Shelf vs Pothi vs KDP vs Notion Press: upfront cost and royalty per copy.',Icon:Scale},
   {cat:'Decide how to publish',href:'/tools/publishing-timeline',title:'Publishing timeline planner',blurb:'Work back from your launch date to a week-by-week plan.',Icon:CalendarDays},
   {cat:'Decide how to publish',href:'/tools/where-to-sell',title:'Where can I sell my book?',blurb:'Every store we distribute to, with formats and regions.',Icon:Store},
+  {cat:'Decide how to publish',href:'/tools/is-this-publisher-legit',title:'Is this publisher legit?',blurb:'Ten questions to spot vanity-press warning signs.',Icon:BadgeCheck},
+  {cat:'Decide how to publish',href:'/tools/publisher-directory',title:'Self-publishing companies in India',blurb:'How the main Indian and global options work, and what to check.',Icon:Building2},
+  {cat:'Decide how to publish',href:'/tools/ebook-platforms',title:'Ebook platform comparison',blurb:'KDP, Google Play, Apple, Kobo and Draft2Digital, with the India changes.',Icon:Tablet},
+  {cat:'Decide how to publish',href:'/tools/publishing-checklist',title:'Personalised publishing checklist',blurb:'Your route and launch date turned into a dated checklist with reminders.',Icon:ListChecks},
   // Prepare
   {cat:'Prepare your book',href:'/tools/trim-size',title:'Trim size picker',blurb:'Answer four questions and get the best book size for you.',Icon:Ruler},
   {cat:'Prepare your book',href:'/tools/cover-template',title:'Spine width & cover template',blurb:'Download a full-wrap cover template sized to your book.',Icon:LayoutTemplate},
@@ -65,11 +69,29 @@ export const TOOLS:Tool[]=[
   {cat:'Prepare your book',href:'/tools/copyright-page',title:'Copyright page generator',blurb:'Fill in a few details and copy a ready copyright page.',Icon:FileText},
   {cat:'Prepare your book',href:'/tools/manuscript-checker',title:'Manuscript readiness checker',blurb:'Upload your .docx and get a fix list before you submit.',Icon:FileCheck},
   {cat:'Prepare your book',href:'/tools/image-dpi',title:'Image DPI checker',blurb:'Will your cover or photo print sharply at its size?',Icon:ImageIcon},
+  // Convert and check files
+  {cat:'Convert and check files',href:'/tools/word-to-epub',title:'Word to EPUB converter',blurb:'Turn a .docx into an EPUB 3 ebook in your browser, with contents and accessibility details.',Icon:BookType},
+  {cat:'Convert and check files',href:'/tools/pdf-checker',title:'Print-ready PDF checker',blurb:'Page size, bleed, fonts, image resolution and blank pages, checked like a printer does.',Icon:FileSearch},
+  {cat:'Convert and check files',href:'/tools/epub-checker',title:'EPUB checker',blurb:'Metadata, cover, contents, accessibility fields and broken links in an EPUB.',Icon:FileCheck2},
+  {cat:'Convert and check files',href:'/tools/font-converter',title:'Kruti Dev to Unicode converter',blurb:'Convert Kruti Dev, Bijoy, Bamini and Preeti text to Unicode and back.',Icon:Languages},
+  {cat:'Convert and check files',href:'/tools/typography-cleaner',title:'Typography cleaner',blurb:'Fix quotes, dashes, ellipses, double spaces and rupee signs in one go.',Icon:Type},
+  {cat:'Convert and check files',href:'/tools/cover-resizer',title:'Cover resizer for stores & social',blurb:'One cover, resized for Kindle, Google Play, Instagram, WhatsApp and your website.',Icon:Images},
+  // Legal and rights
+  {cat:'Legal and rights',href:'/tools/legal-checklist',title:'Legal checklist before publishing',blurb:'Quotes, lyrics, images, real people, legal deposit and AI disclosure, checked off.',Icon:ShieldCheck},
+  {cat:'Legal and rights',href:'/tools/contract-checker',title:'Publishing contract red-flag checker',blurb:'Paste a contract to highlight rights grabs, fees, options and exit terms.',Icon:FileWarning},
+  {cat:'Legal and rights',href:'/tools/permission-letter',title:'Permission request letter',blurb:'Ask to use lyrics, quotes, photos or artwork in your book.',Icon:Mail},
+  {cat:'Legal and rights',href:'/tools/ai-disclosure',title:'AI use disclosure helper',blurb:'AI-generated or AI-assisted? What to declare when you publish.',Icon:Bot},
+  {cat:'Legal and rights',href:'/tools/copyright-registration',title:'Copyright registration in India',blurb:'Step by step through copyright.gov.in for a book.',Icon:Copyright},
+  {cat:'Legal and rights',href:'/tools/collaboration-agreements',title:'Collaboration agreements & royalty splits',blurb:'Co-author, illustrator and ghostwriter templates with a split calculator.',Icon:Handshake},
+  {cat:'Legal and rights',href:'/tools/ebook-accessibility',title:'Ebook accessibility checklist',blurb:'Headings, alt text, reading order and accessibility metadata.',Icon:Accessibility},
   // Earn
   {cat:'Price and earn',href:'/calculator',title:'Book price & royalty calculator',blurb:'Set your MRP and see the store charge, printing cost and what you keep.',Icon:Calculator},
   {cat:'Price and earn',href:'/tools/author-copies',title:'Author copies & bulk print estimate',blurb:'Print cost for 1 to 500 copies, plus delivery to your PIN code.',Icon:Truck},
   {cat:'Price and earn',href:'/tools/break-even',title:'Break-even calculator',blurb:'How many copies to earn back what you spend on publishing.',Icon:Coins},
   {cat:'Price and earn',href:'/tools/royalty-tax',title:'TDS on royalty explained',blurb:'How tax is deducted from royalties in India, with a worked example.',Icon:Landmark},
+  {cat:'Price and earn',href:'/tools/pod-vs-offset',title:'Print on demand vs offset',blurb:'When a bulk offset print run beats printing on demand.',Icon:Box},
+  {cat:'Price and earn',href:'/tools/price-converter',title:'International price converter',blurb:'Your ₹ price in dollars, pounds and euros, with tidy endings.',Icon:Globe},
+  {cat:'Price and earn',href:'/tools/sales-tracker',title:'Royalty & sales tracker',blurb:'Log sales by store and month; see totals and your best channels.',Icon:TrendingUp},
   // Market
   {cat:'Market your book',href:'/tools/blurb-builder',title:'Book blurb builder',blurb:'Build a back-cover blurb and store description step by step.',Icon:PenLine},
   {cat:'Market your book',href:'/tools/author-bio',title:'Author bio generator',blurb:'Short, medium and long author bios from a few details.',Icon:UserRound},
@@ -78,6 +100,14 @@ export const TOOLS:Tool[]=[
   {cat:'Market your book',href:'/tools/qr-code',title:'Book QR code generator',blurb:'A QR code for your book page, for posters and back covers.',Icon:QrCode},
   {cat:'Market your book',href:'/tools/review-requests',title:'Review request templates',blurb:'Messages to ask readers, bloggers and creators for reviews.',Icon:Mail},
   {cat:'Market your book',href:'/tools/book-fairs',title:'India book fair calendar 2027',blurb:'Book fairs and literature festivals worth planning a launch around.',Icon:CalendarRange},
+  {cat:'Market your book',href:'/tools/metadata-builder',title:'Book metadata builder',blurb:'Title, categories, keywords and description, exported for stores.',Icon:Tags},
+  {cat:'Market your book',href:'/tools/sell-sheet',title:'Sell sheet & media kit',blurb:'A printable one-pager for bookshops, libraries and press.',Icon:FileText},
+  {cat:'Market your book',href:'/tools/press-release',title:'Press release generator',blurb:'A book launch press release in the standard format.',Icon:Newspaper},
+  {cat:'Market your book',href:'/tools/bookmarks-posters',title:'Bookmarks & posters',blurb:'Printable bookmarks and A4/A3 posters with your cover and a QR code.',Icon:Bookmark},
+  {cat:'Market your book',href:'/tools/literary-awards',title:'Literary awards & contests',blurb:'Prizes and writing contests open to Indian writers.',Icon:Award},
+  {cat:'Market your book',href:'/tools/audiobook-planner',title:'Audiobook planner',blurb:'Audio length, narration cost and the routes to an audiobook.',Icon:Headphones},
+  {cat:'Market your book',href:'/tools/translation-planner',title:'Translation & regional edition planner',blurb:'Cost, time and steps for Hindi, Bengali, Marathi and other editions.',Icon:Languages},
+  {cat:'Plan and write',href:'/tools/pen-name',title:'Pen name guide & generator',blurb:'Whether to use a pen name, how it works, and name ideas.',Icon:Feather},
   // Readers
   {cat:'For readers',href:'/tools/book-gift-finder',title:'Book gift finder',blurb:'Three questions and we suggest books from our shelf.',Icon:Gift},
   {cat:'For readers',href:'/tools/isbn-lookup',title:'ISBN book lookup',blurb:'Find a book’s title, author and cover from its ISBN.',Icon:Search},
