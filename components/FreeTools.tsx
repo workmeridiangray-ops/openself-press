@@ -51,14 +51,45 @@ function Shell({href,children}:{href:string,children:React.ReactNode}){
   </div></ToolCtx.Provider>;
 }
 
+const LIB_META:Record<string,[string,string,string,string]>={
+  'Plan and write':['Writing studio','Create your manuscript','Find the right words, plan your chapters, and get a manuscript ready to share.','Write & plan'],
+  'Decide how to publish':['Publishing desk','Find your publishing route','Understand your options, compare costs, and plan your path to publication.','Publishing'],
+  'Prepare your book':['Production studio','Make it print-ready','Get your book files, cover, ISBN and technical specifications ready.','Book production'],
+  'Convert and check files':['File room','Convert and check your files','Turn Word into EPUB, fix fonts and typography, and check PDFs and EPUBs before you submit.','Convert & check'],
+  'Legal and rights':['Rights desk','Publish with confidence','Contracts, permissions, copyright and agreements, explained for Indian authors.','Legal & rights'],
+  'Price and earn':['Business desk','Price your book','Understand your printing costs, sales price, and earnings before you publish.','Price & earn'],
+  'Market your book':['Launch studio','Reach your readers','Build your author profile and plan a book launch that people can discover.','Book marketing'],
+  'For readers':['Reading room','A better reading life','Discover books, track your reading and choose books for someone else.','Readers'],
+  'Teachers and schools':['Classroom','Create learning materials','Build worksheets, lesson plans and classroom resources that are ready to print.','Education'],
+  'Academic and business authors':['Research desk','Publish your expertise','Prepare citations, proposals and books based on your research or experience.','Academic & business'],
+};
+const LIB_KEY='osp-resource-library-v3-saved';
 export function ToolsIndex(){
-  const [q,setQ]=useState('');const list=q?TOOLS.filter(t=>(t.title+' '+t.blurb+' '+t.cat).toLowerCase().includes(q.toLowerCase())):TOOLS;
-  return <main className="public-page-body ost-index">
-    <div className="ost-index-head"><div><p className="eyebrow">FREE AUTHOR TOOLS</p><h1>Tools for writing, publishing and selling your book</h1><p className="lead">{TOOLS.length} free tools for Indian authors, teachers and readers. No sign-up, prices in rupees, and print sizes we actually print.</p></div>
-      <div className="ost-stats"><div><strong>{TOOLS.length}</strong><span>Free tools</span></div><div><strong>₹0</strong><span>Cost to use</span></div><div><strong>{CATS.length}</strong><span>Categories</span></div></div></div>
-    <label className="ost-index-search"><Search size={16}/><input placeholder="Search tools, e.g. ISBN, royalty, worksheet" value={q} onChange={e=>setQ(e.target.value)}/>{q&&<span>{list.length} found</span>}</label>
-    {CATS.map(c=>{const items=list.filter(t=>t.cat===c);if(!items.length)return null;return <section key={c} id={slugOf(c)} className="ost-cat"><div className="ost-cat-head"><h2>{c}</h2><span>{items.length}</span></div><div className="ost-grid">{items.map(t=><a key={t.href} className="ost-card" href={t.href}><span className="ost-card-icon"><t.Icon size={18}/></span><h3>{t.title}</h3><p>{t.blurb}</p><span className="ost-card-go">Open<ArrowRight size={14}/></span></a>)}</div></section>})}
-    <Cta title="Ready to publish?" body="Publishing with Open Shelf Press is free, including your ISBN, and you keep 100% of your royalties." href="/free-publishing" label="Publish for free"/>
+  const [q,setQ]=useState('');const [sel,setSel]=useState(-1);const [savedOnly,setSavedOnly]=useState(false);const [saved,setSaved]=useState<string[]>([]);
+  const searchRef=React.useRef<HTMLInputElement>(null);
+  React.useEffect(()=>{try{const v=JSON.parse(localStorage.getItem(LIB_KEY)||'[]');if(Array.isArray(v))setSaved(v.filter((x:string)=>TOOLS.some(t=>t.href===x)))}catch{}
+    const k=(e:KeyboardEvent)=>{const a=document.activeElement?.tagName;if(e.key==='/'&&a!=='INPUT'&&a!=='TEXTAREA'&&a!=='SELECT'){e.preventDefault();searchRef.current?.focus()}};document.addEventListener('keydown',k);return()=>document.removeEventListener('keydown',k)},[]);
+  const toggle=(h:string)=>{const n=saved.includes(h)?saved.filter(x=>x!==h):[...saved,h];setSaved(n);try{localStorage.setItem(LIB_KEY,JSON.stringify(n))}catch{}};
+  const words=q.trim().toLowerCase().split(/\s+/).filter(Boolean);
+  const groups=CATS.map((c,i)=>({c,i,items:TOOLS.filter(t=>t.cat===c&&(sel===-1||sel===i)&&(!savedOnly||saved.includes(t.href))&&words.every(w=>(c+' '+(LIB_META[c]?.[3]||'')+' '+t.title+' '+t.blurb).toLowerCase().includes(w)))})).filter(g=>g.items.length);
+  const count=groups.reduce((n,g)=>n+g.items.length,0);const filtered=!!q||sel!==-1||savedOnly;
+  const clear=()=>{setQ('');setSel(-1);setSavedOnly(false)};
+  const quick=(v:string)=>{setQ(v);setSel(-1);setSavedOnly(false);document.getElementById('collections')?.scrollIntoView({block:'start'})};
+  return <main className="osp-lib">
+    <section className="lib-intro"><div><nav className="lib-crumb" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><b>Publishing resources</b></nav><h1>The publishing<br/><em>resource library.</em></h1><p>Every practical tool you need to take a book from idea to publication, plus resources for readers, educators and researchers.</p></div>
+      <div className="lib-intro-right"><div className="lib-metrics"><strong>{TOOLS.length}</strong><div><b>Tools. Zero access cost.</b>{CATS.length} collections · No sign-up required</div></div>
+        <label className="lib-search"><span className="lib-glass" aria-hidden="true"/><input ref={searchRef} type="search" aria-label="Search the resource library" placeholder="What would you like to do?" autoComplete="off" value={q} onChange={e=>{setQ(e.target.value);setSel(-1)}}/><span className="lib-key" aria-hidden="true">/</span></label>
+        <div className="lib-searchhelp">Try: {[['ISBN','ISBN'],['royalty','Royalty'],['cover','Cover design'],['epub','EPUB'],['contract','Contracts'],['worksheet','Worksheets']].map(([v,l])=><button key={v} type="button" onClick={()=>quick(v)}>{l}</button>)}</div></div></section>
+    <section id="collections" aria-label="Publishing resource collections">
+      <div className="lib-index-top"><h2>{savedOnly?'Your saved tools':sel===-1?'Explore the collections':LIB_META[CATS[sel]][0]}</h2><button type="button" className="lib-saved" aria-pressed={savedOnly} onClick={()=>{setSavedOnly(!savedOnly);setSel(-1);setQ('')}}><span aria-hidden="true">{savedOnly?'★':'☆'}</span> Saved tools <b>{saved.length}</b></button></div>
+      <nav className="lib-filters" aria-label="Filter collections">{[['All collections',TOOLS.length,-1] as const,...CATS.map((c,i)=>[LIB_META[c][3],TOOLS.filter(t=>t.cat===c).length,i] as const)].map(([n,k,i])=><button key={i} type="button" className={'lib-filter'+(sel===i&&!savedOnly?' on':'')} aria-pressed={sel===i&&!savedOnly} onClick={()=>{setSel(i);setSavedOnly(false)}}>{n} <span>{k}</span></button>)}</nav>
+      <div className="lib-results"><span aria-live="polite">{count} {count===1?'tool':'tools'} across {groups.length} {groups.length===1?'collection':'collections'}</span>{filtered&&<button type="button" onClick={clear}>Clear filters</button>}</div>
+      <div className="lib-collections">{groups.map(({c,i,items})=>{const m=LIB_META[c];return <article key={c} id={slugOf(c)} className="lib-collection" data-category={i}>
+        <div className="lib-col-head"><div><div className="lib-label">{m[0]}</div><h3>{m[1]}</h3><p>{m[2]}</p></div><div className="lib-count">{items.length} {items.length===1?'tool':'tools'}</div></div>
+        <div className="lib-list">{items.map(t=>{const on=saved.includes(t.href);return <div key={t.href} className="lib-row"><a className="lib-link" href={t.href}><div><h4>{t.title}</h4><p>{t.blurb}</p></div><span className="lib-arrow" aria-hidden="true">↗</span></a><button type="button" className="lib-bookmark" aria-pressed={on} aria-label={(on?'Remove saved tool: ':'Save tool: ')+t.title} title={on?'Remove saved tool':'Save for later'} onClick={()=>toggle(t.href)}>{on?'★':'☆'}</button></div>})}</div></article>})}
+        {!count&&<div className="lib-empty"><h3>{savedOnly?'Your shortlist starts here.':'No matching tools'}</h3><p>{savedOnly?'Save tools using the star next to each resource.':'Try a different phrase or browse all collections.'}</p><button type="button" onClick={clear}>Explore all tools</button></div>}</div>
+    </section>
+    <section className="lib-banner"><div><h2>Turn your manuscript into a book.</h2><p>Publishing with Open Shelf Press is free, including your ISBN, and you keep everything after store charges.</p></div><a className="lib-button" href="/free-publishing">Publish for free ↗</a></section>
   </main>;
 }
 
@@ -66,5 +97,5 @@ export function MrpCalculator(){return <Shell href="/calculator"><Mrp/></Shell>}
 
 export default function FreeTools({path}:{path:string}){
   const slug=path.replace(/^\/tools\/?/,'').replace(/\/$/,'');const C=ROUTES[slug];
-  return C?<Shell href={'/tools/'+slug}><C/></Shell>:<Shell href="/tools"><ToolsIndex/></Shell>;
+  return C?<Shell href={'/tools/'+slug}><C/></Shell>:<ToolsIndex/>;
 }

@@ -16,7 +16,7 @@ const PAGES: Record<string, [string, string]> = {
   '/about': ['About us', 'Learn about Open Shelf Press, an independent publisher for Indian authors.'],
   '/blog': ['Blog: notes on publishing, printing and selling books', 'Guidance for authors on manuscripts, ISBNs, distribution and royalties.'],
   '/calculator': ['Book price and royalty calculator (India)', 'Set your book price and see the store charge, the printing cost in rupees and the royalty you keep.'],
-  '/tools': ['71 free tools for authors, teachers and readers', 'Free publishing tools for Indian authors: print cost and royalty calculators, ISBN barcodes, cover templates, worksheet maker, citation generator and more.'],
+  '/tools': ['Publishing resource library: 71 free tools for authors', 'Free publishing tools for Indian authors: print cost and royalty calculators, ISBN barcodes, cover templates, worksheet maker, citation generator and more.'],
   '/tools/words-to-pages': ['Words to pages calculator with print cost in rupees', 'How many pages will my book be? Turn your word count into pages, spine width and print cost for A5, 6x9, B5, B6 and A4.'],
   '/tools/publishing-route-quiz': ['Which publishing route is right for me? Quiz', 'Answer five questions to find out whether free, self-guided or expert publishing fits your book.'],
   '/tools/isbn': ['ISBN checker, ISBN-10 to 13 converter and barcode generator', 'Check an ISBN, convert ISBN-10 and ISBN-13, download a free EAN-13 barcode, and learn how to get a free ISBN in India.'],
