@@ -114,27 +114,81 @@ function build(brand: string, path: string, title: string, description: string, 
 }
 
 // Blog data for the first render, so posts are in the page itself instead of appearing after a browser request.
-async function blogData(slug: string[]): Promise<{posts?: any[]; post?: any} | undefined> {
+// Google cannot read /api for long (robots.txt used to block it), so everything a page needs to show is put in the HTML here.
+const BLOG_PAGE = 48;
+const pageNumber = (v: any) => { const n = parseInt(String(Array.isArray(v) ? v[0] : v || '1'), 10); return Number.isFinite(n) && n > 1 ? Math.min(n, 1000) : 1; };
+async function blogData(slug: string[], page: number): Promise<{posts?: any[]; post?: any; related?: any[]; page?: number; total?: number; missing?: boolean} | undefined> {
   if (slug[0] !== 'blog') return undefined;
   try {
     if (slug.length === 1) {
-      const rows = (await db().prepare("SELECT id,status,data FROM records WHERE kind='Blog' AND status='Published' ORDER BY created DESC LIMIT 48").all<any>()).results;
-      return { posts: rows.map((r: any) => { const { body, ...d } = JSON.parse(r.data); return { id: r.id, status: r.status, ...d }; }) };
+      const total = Number((await db().prepare("SELECT count(*) AS n FROM records WHERE kind='Blog' AND status='Published'").first<any>())?.n || 0);
+      const rows = (await db().prepare("SELECT id,status,data FROM records WHERE kind='Blog' AND status='Published' ORDER BY created DESC LIMIT ? OFFSET ?").bind(BLOG_PAGE, (page - 1) * BLOG_PAGE).all<any>()).results;
+      return { page, total, posts: rows.map((r: any) => { const { body, ...d } = JSON.parse(r.data); return { id: r.id, status: r.status, ...d }; }) };
     }
     if (slug.length === 2) {
       let s = slug[1];
       try { s = decodeURIComponent(s); } catch {}
       const row = await db().prepare("SELECT id,status,data FROM records WHERE kind='Blog' AND status='Published' AND json_extract(data,'$.slug')=?").bind(s).first<any>();
-      if (row) return { post: { id: row.id, status: row.status, ...JSON.parse(row.data) } };
+      if (!row) return { missing: true };
+      const post = { id: row.id, status: row.status, ...JSON.parse(row.data) };
+      // Links to related posts give Google a path to every post, not only the ones in the sitemap.
+      let related: any[] = [];
+      try {
+        const tags = (post.tags || []).filter((t: string) => !/^(free tools|how-to)$/i.test(t));
+        const tag = tags[0] || (post.tags || [])[0];
+        const pick = "SELECT DISTINCT json_extract(r.data,'$.slug') AS slug, json_extract(r.data,'$.title') AS title FROM records r";
+        if (tag) related = (await db().prepare(pick + ", json_each(json_extract(r.data,'$.tags')) t WHERE r.kind='Blog' AND r.status='Published' AND t.value=? AND r.id<>? ORDER BY r.created DESC LIMIT 6").bind(tag, row.id).all<any>()).results || [];
+        if (related.length < 6) {
+          const more = (await db().prepare(pick + " WHERE r.kind='Blog' AND r.status='Published' AND r.id<>? AND r.created<=(SELECT created FROM records WHERE id=?) ORDER BY r.created DESC LIMIT 12").bind(row.id, row.id).all<any>()).results || [];
+          for (const m of more) if (related.length < 6 && !related.some(x => x.slug === m.slug)) related.push(m);
+        }
+      } catch {}
+      return { post, related };
     }
   } catch {}
   return undefined;
 }
 
-export default async function Page({params}:{params:Promise<{slug?:string[]}>}){const {slug=[]}=await params;const initialBlog=await blogData(slug);return <Platform initialPath={'/'+slug.join('/')} initialBlog={initialBlog}/>}
+// Catalogue data for the first render. Book pages used to show "This chapter hasn't been written" until the
+// browser loaded /api/catalogue, which Google could not do, so every book page looked like a missing page.
+const bookOf = (id: string, d: any, edition: any = {}) => ({ id, title: d.title, subtitle: d.subtitle, author: d.author, genre: d.genre, description: d.description, tag: d.tag, cover: d.cover, color: d.color, accent: d.accent, price: (Number(d.pricePaise) || 0) / 100, stock: d.stock, bookReference: d.bookReference, isbn: edition.isbn || d.isbn, language: edition.language || d.language, binding: edition.binding || d.binding, trimSize: edition.trimSize || d.trimSize, pageCount: edition.pageCount || d.pageCount, publishedAt: edition.publishedAt || d.publishedAt });
+const shelfOf = (id: string, d: any) => ({ id, title: d.title, author: d.author, genre: d.genre, tag: d.tag, cover: d.cover, color: d.color, accent: d.accent, price: (Number(d.pricePaise) || 0) / 100, stock: d.stock, language: d.language, publishedAt: d.publishedAt, bookReference: d.bookReference });
+const rank = (b: any) => /^koko nest$/i.test(String(b.author || '').trim()) ? 2 : String(b.id).startsWith('catalogue-restored-') ? 1 : 0;
+async function catalogueData(slug: string[]): Promise<{books?: any[]; missing?: boolean} | undefined> {
+  const shelf = slug[0] === 'bookstore' || slug[0] === 'authors' || slug[0] === 'author';
+  if (!(slug[0] === 'book' && slug.length === 2) && !(shelf && slug.length <= 2)) return undefined;
+  try {
+    if (slug[0] === 'book') {
+      const row = await db().prepare("SELECT id,data FROM records WHERE kind='Catalogue' AND status='Published' AND id=?").bind(slug[1]).first<any>();
+      if (!row) return (books as any[]).some(b => b.id === slug[1]) ? undefined : { missing: true };
+      const d = JSON.parse(row.data);
+      let edition: any = {};
+      if (d.bookReference) { try { const src = await db().prepare('SELECT kind,data FROM records WHERE id=?').bind(d.bookReference).first<any>(); if (src?.kind === 'Publishing') edition = JSON.parse(src.data); } catch {} }
+      const book = bookOf(row.id, d, edition);
+      // A few books in the same genre or by the same author, so the page links on to other books.
+      const near = (await db().prepare("SELECT id,data FROM records WHERE kind='Catalogue' AND status='Published' AND id<>? AND (json_extract(data,'$.genre')=? OR json_extract(data,'$.author')=? OR json_extract(data,'$.bookReference')=?) LIMIT 12").bind(row.id, d.genre || '', d.author || '', d.bookReference || '-').all<any>()).results || [];
+      return { books: [book, ...near.map((r: any) => shelfOf(r.id, JSON.parse(r.data)))] };
+    }
+    const rows = (await db().prepare("SELECT id,data FROM records WHERE kind='Catalogue' AND status='Published' ORDER BY created DESC").all<any>()).results || [];
+    if (!rows.length) return undefined;
+    const list = rows.map((r: any) => shelfOf(r.id, JSON.parse(r.data)));
+    list.sort((a: any, b: any) => rank(a) - rank(b));
+    return { books: list };
+  } catch {}
+  return undefined;
+}
 
-export async function generateMetadata({params}:{params:Promise<{slug?:string[]}>}): Promise<Metadata> {
+export default async function Page({params,searchParams}:{params:Promise<{slug?:string[]}>;searchParams?:Promise<Record<string,any>>}){
+  const {slug=[]}=await params;
+  const query=(await searchParams)||{};
+  const page=pageNumber(query.page);
+  const [initialBlog,initialCatalogue]=await Promise.all([blogData(slug,page),catalogueData(slug)]);
+  return <Platform initialPath={'/'+slug.join('/')} initialBlog={initialBlog} initialBooks={initialCatalogue?.books} initialPage={page}/>
+}
+
+export async function generateMetadata({params,searchParams}:{params:Promise<{slug?:string[]}>;searchParams?:Promise<Record<string,any>>}): Promise<Metadata> {
   const {slug = []} = await params;
+  const page = pageNumber(((await searchParams) || {}).page);
   const config = await settings();
   const brand = config.brand || 'Open Shelf Press';
   const path = '/' + slug.join('/');
@@ -148,6 +202,9 @@ export async function generateMetadata({params}:{params:Promise<{slug?:string[]}
       if (row) {
         const d = JSON.parse(row.data);
         if (d.title) return build(brand, path, clip(d.title, 90), clip(d.excerpt, 160) || PAGES['/blog'][1], 'article', d.publishedAt);
+      } else {
+        // The database answered and there is no such post: tell Google not to index it, so it is not a "soft 404".
+        return { ...build(brand, path, 'Page not found', 'This page could not be found.'), robots: { index: false, follow: true } };
       }
     } catch {}
   }
@@ -161,6 +218,7 @@ export async function generateMetadata({params}:{params:Promise<{slug?:string[]}
         const by = d.author ? ' by ' + d.author : '';
         return build(brand, path, clip(d.title + by, 90), clip(d.description || d.tag, 160) || PAGES['/bookstore'][1]);
       }
+      if (!d) return { ...build(brand, path, 'Page not found', 'This page could not be found.'), robots: { index: false, follow: true } };
     } catch {}
   }
 
@@ -171,8 +229,11 @@ export async function generateMetadata({params}:{params:Promise<{slug?:string[]}
     return build(brand, path, clip(name, 80) + ': books and author page', 'Books by ' + clip(name, 80) + ' at ' + brand + '.');
   }
 
-  const page = PAGES[path];
-  if (page) return build(brand, path === '/faq' ? '/help' : path, page[0], page[1]);
+  // Later pages of the blog list get their own address and title, so Google follows them to older posts.
+  if (path === '/blog' && page > 1) return build(brand, '/blog?page=' + page, PAGES['/blog'][0] + ' (page ' + page + ')', PAGES['/blog'][1]);
+
+  const known = PAGES[path];
+  if (known) return build(brand, path === '/faq' ? '/help' : path, known[0], known[1]);
 
   return build(brand, path, brand + ' | Independent publishing', HOME_DESCRIPTION);
 }
