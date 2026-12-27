@@ -229,8 +229,9 @@ export async function generateMetadata({params,searchParams}:{params:Promise<{sl
     return build(brand, path, clip(name, 80) + ': books and author page', 'Books by ' + clip(name, 80) + ' at ' + brand + '.');
   }
 
-  // Later pages of the blog list get their own address and title, so Google follows them to older posts.
+  // Later pages of the blog list and the bookstore get their own address and title, so Google follows them to older posts.
   if (path === '/blog' && page > 1) return build(brand, '/blog?page=' + page, PAGES['/blog'][0] + ' (page ' + page + ')', PAGES['/blog'][1]);
+  if (path === '/bookstore' && page > 1) return build(brand, '/bookstore?page=' + page, PAGES['/bookstore'][0] + ' (page ' + page + ')', PAGES['/bookstore'][1]);
 
   const known = PAGES[path];
   if (known) return build(brand, path === '/faq' ? '/help' : path, known[0], known[1]);
