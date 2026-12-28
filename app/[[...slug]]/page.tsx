@@ -216,7 +216,7 @@ export async function generateMetadata({params,searchParams}:{params:Promise<{sl
       const d = row ? JSON.parse(row.data) : (books as any[]).find(b => b.id === slug[1]);
       if (d && d.title) {
         const by = d.author ? ' by ' + d.author : '';
-        return build(brand, path, clip(d.title + by, 90), clip(d.description || d.tag, 160) || PAGES['/bookstore'][1]);
+        return build(brand, path, clip(d.title + by, 90), clip(d.metaDescription || d.description || d.tag, 160) || PAGES['/bookstore'][1]);
       }
       if (!d) return { ...build(brand, path, 'Page not found', 'This page could not be found.'), robots: { index: false, follow: true } };
     } catch {}
