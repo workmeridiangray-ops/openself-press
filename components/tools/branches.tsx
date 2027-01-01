@@ -2,6 +2,8 @@
 import React,{useEffect,useMemo,useState} from 'react';
 import {RefreshCw,Plus,Trash2,ArrowRight} from 'lucide-react';
 import {Field,CopyButton,PrintButton,Cta,Related,Head,Notes,num,inr,SIZES,estimatePrint,useLocal,type Size} from './shared';
+type CrossrefDate={'date-parts'?:number[][]};
+type CrossrefWork={issued?:CrossrefDate,published?:CrossrefDate,type?:string,author?:{family?:string,given?:string}[],title?:string[],'container-title'?:string[],publisher?:string,volume?:string,issue?:string,page?:string};
 
 const rnd=(a:number,b:number)=>a+Math.floor(Math.random()*(b-a+1));
 const shuffle=<T,>(a:T[])=>{const r=[...a];for(let i=r.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[r[i],r[j]]=[r[j],r[i]]}return r};
@@ -108,7 +110,7 @@ function chicago(c:Cite){const a=people(c.authors);const au=a.length===0?'':a.le
 const plain=(s:string)=>s.replace(/\*/g,'');const rich=(s:string)=>s.split(/\*([^*]+)\*/g).map((p,i)=>i%2?<em key={i}>{p}</em>:p);
 export function CitationGenerator(){
   const [c,setC]=useState<Cite>(blank);const [doi,setDoi]=useState('');const [msg,setMsg]=useState('');const set=(k:keyof Cite)=>(e:any)=>setC({...c,[k]:e.target.value});
-  const look=async()=>{const d=doi.trim().replace(/^https?:\/\/(dx\.)?doi\.org\//,'');if(!/^10\.\d{4,9}\//.test(d)){setMsg('A DOI starts with 10. and contains a slash, e.g. 10.1038/nature12373');return}setMsg('Looking up…');try{const r=await fetch(`https://api.crossref.org/works/${encodeURIComponent(d)}`);if(!r.ok)throw 0;const m=(await r.json()).message;const y=(m.issued?.['date-parts']?.[0]?.[0]||m.published?.['date-parts']?.[0]?.[0]||'')+'';const isBook=/book/.test(m.type||'');
+  const look=async()=>{const d=doi.trim().replace(/^https?:\/\/(dx\.)?doi\.org\//,'');if(!/^10\.\d{4,9}\//.test(d)){setMsg('A DOI starts with 10. and contains a slash, e.g. 10.1038/nature12373');return}setMsg('Looking up…');try{const r=await fetch(`https://api.crossref.org/works/${encodeURIComponent(d)}`);if(!r.ok)throw 0;const m=((await r.json()) as {message:CrossrefWork}).message;const y=(m.issued?.['date-parts']?.[0]?.[0]||m.published?.['date-parts']?.[0]?.[0]||'')+'';const isBook=/book/.test(m.type||'');
     setC({...blank,type:isBook?'book':'article',authors:(m.author||[]).map((a:any)=>`${a.family||''}, ${a.given||''}`).join('; '),year:y,title:(m.title||[''])[0],container:(m['container-title']||[''])[0],publisher:m.publisher||'',volume:m.volume||'',issue:m.issue||'',pages:(m.page||'').replace('-','–'),doi:d,url:'',accessed:'',city:''});setMsg('Filled from Crossref. Check the details.')}catch{setMsg('No record found for that DOI.')}};
   const out:[string,string][]=[['APA (7th edition)',apa(c)],['MLA (9th edition)',mla(c)],['Chicago (author-date)',chicago(c)]];
   return <main className="public-page-body"><Head title="Free citation generator." lead="Make APA, MLA and Chicago citations for books, journal articles and websites. Paste a DOI to fill in the details automatically."/>

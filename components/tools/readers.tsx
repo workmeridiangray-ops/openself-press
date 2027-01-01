@@ -10,7 +10,7 @@ const AGES:[string,string,RegExp][]=[['A child (under 8)','kids',/child|kids|pic
 const LIKES:[string,RegExp][]=[['Stories and novels',/fiction|novel|story|romance|thriller|mystery|fantasy|literary/i],['Learning something new',/non.?fiction|general knowledge|science|history|guide|self.?help|business|education|workbook|maths?|english|exam/i],['Poetry',/poe/i],['Puzzles, colouring and activities',/activity|puzzle|colou?r|game|workbook|sudoku/i],['Spirituality and wellbeing',/spirit|wellbeing|wellness|mind|yoga|religio|astrolog/i],['Surprise me',/./]];
 export function GiftFinder(){
   const [books,setBooks]=useState<B[]|null>(null);const [err,setErr]=useState('');const [age,setAge]=useState<number|null>(null);const [like,setLike]=useState<number|null>(null);const [budget,setBudget]=useState(1000);
-  useEffect(()=>{fetch('/api/catalogue').then(r=>r.json()).then(d=>setBooks((d.books||[]).filter((b:B)=>b&&b.title&&b.price>0))).catch(()=>setErr('Our shelf could not be loaded. Please try again in a moment.'))},[]);
+  useEffect(()=>{fetch('/api/catalogue').then(r=>r.json() as Promise<{books?:B[]}>).then(d=>setBooks((d.books||[]).filter((b:B)=>b&&b.title&&b.price>0))).catch(()=>setErr('Our shelf could not be loaded. Please try again in a moment.'))},[]);
   const done=age!=null&&like!=null;
   const results=done&&books?books.filter(b=>{const hay=[b.genre,b.title,b.description,b.tag].join(' ');return AGES[age!][2].test(hay)&&LIKES[like!][1].test(hay)&&b.price<=budget}).sort((x,y)=>x.title.localeCompare(y.title)).slice(0,12):[];
   return <main className="public-page-body"><Head eyebrow="BOOK GIFT FINDER" title="Find the right book to gift." lead="Answer three quick questions and we’ll pick books from our shelf, printed in India and delivered to your door."/>
@@ -28,8 +28,8 @@ export function GiftFinder(){
 export function IsbnLookup(){
   const [raw,setRaw]=useState('');const [res,setRes]=useState<any>(null);const [busy,setBusy]=useState(false);const [msg,setMsg]=useState('');
   const go=async()=>{const c=isbnCheck(raw);if(!c.ok){setMsg(c.msg);setRes(null);return}setMsg('');setBusy(true);const d=raw.toUpperCase().replace(/[^0-9X]/g,'');
-    try{const r=await fetch(`https://openlibrary.org/api/books?bibkeys=ISBN:${d}&format=json&jscmd=data`);const j=await r.json();const b=j[`ISBN:${d}`];
-      let ours:any=null;try{const cr=await fetch('/api/catalogue');const cj=await cr.json();ours=(cj.books||[]).find((x:any)=>String(x.isbn||'').replace(/\D/g,'')===d.replace(/\D/g,''))}catch{}
+    try{const r=await fetch(`https://openlibrary.org/api/books?bibkeys=ISBN:${d}&format=json&jscmd=data`);const j=(await r.json()) as Record<string,unknown>;const b=j[`ISBN:${d}`];
+      let ours:any=null;try{const cr=await fetch('/api/catalogue');const cj=(await cr.json()) as {books?:{isbn?:string}[]};ours=(cj.books||[]).find((x:any)=>String(x.isbn||'').replace(/\D/g,'')===d.replace(/\D/g,''))}catch{}
       if(!b&&!ours){setRes(null);setMsg('No record found for this ISBN. New or small-press books are often missing from public catalogues.')}else setRes({b,ours,isbn:d})}catch{setMsg('The lookup service did not answer. Try again in a moment.')}setBusy(false)};
   const b=res?.b;
   return <main className="public-page-body"><Head title="ISBN book lookup." lead="Type an ISBN to find the book’s title, author, publisher and cover. Data comes from Open Library and our own catalogue."/>
