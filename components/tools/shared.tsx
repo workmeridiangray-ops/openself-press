@@ -88,7 +88,7 @@ export const TOOLS:Tool[]=[
   {cat:'Legal and rights',href:'/tools/contract-checker',title:'Publishing contract red-flag checker',blurb:'Paste a contract to highlight rights grabs, fees, options and exit terms.',Icon:FileWarning},
   {cat:'Legal and rights',href:'/tools/permission-letter',title:'Permission request letter',blurb:'Ask to use lyrics, quotes, photos or artwork in your book.',Icon:Mail},
   {cat:'Legal and rights',href:'/tools/ai-disclosure',title:'AI use disclosure helper',blurb:'AI-generated or AI-assisted? What to declare when you publish.',Icon:Bot},
-  {cat:'Legal and rights',href:'/tools/copyright-registration',title:'Copyright registration in India',blurb:'Step by step through copyright.gov.in for a book.',Icon:Copyright},
+  {cat:'Legal and rights',href:'/tools/copyright-registration',title:'Copyright registration in India',blurb:'Step by step through copyright registration for a book, now on ipindia.gov.in.',Icon:Copyright},
   {cat:'Legal and rights',href:'/tools/collaboration-agreements',title:'Collaboration agreements & royalty splits',blurb:'Co-author, illustrator, ghostwriter and translator templates with a split calculator.',Icon:Handshake},
   {cat:'Legal and rights',href:'/tools/ebook-accessibility',title:'Ebook accessibility checklist',blurb:'Headings, alt text, reading order and accessibility metadata.',Icon:Accessibility},
   // Earn

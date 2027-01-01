@@ -189,7 +189,7 @@ export function AiDisclosure(){
 export function CopyrightRegistration(){
   const steps:[string,React.ReactNode][]=[
     ['Decide whether to register',<>Copyright in your book exists automatically from the moment you write it. Registration is optional; it gives you an official record that courts accept as evidence. Many authors register books they expect to be copied, adapted or disputed.</>],
-    ['Create an account',<>Go to the Copyright Office's site, <Src href="https://copyright.gov.in">copyright.gov.in</Src>, choose e-filing and register as a new user.</>],
+    ['Create an account',<>Copyright filing has moved to the IP India website, <Src href="https://ipindia.gov.in">ipindia.gov.in</Src>. The old copyright.gov.in site was due to close after 31 July 2026. Create an account there for copyright e-filing.</>],
     ['Fill Form XIV',<>Each application covers one work. Choose "literary/dramatic" for a book. You give the title, language, author and owner details, whether it is published, and the date and place of first publication.</>],
     ['Prepare documents',<>Keep ready: copies of the work (a PDF for online filing; some cases need printed copies), ID proof, a no-objection certificate from the author if you are the publisher rather than the author, and a power of attorney if an agent files for you.</>],
     ['Pay the fee',<>The government fee for a literary work is ₹500 per work, according to the official fee schedule (<Src href="https://ipindia.gov.in/forms-official-fees">check the current fee</Src>). Pay online at the end of the form; you get a diary number.</>],
@@ -200,7 +200,7 @@ export function CopyrightRegistration(){
   ];
   return <main className="public-page-body"><Head title="How to register copyright for a book in India." lead="A step-by-step walkthrough of copyright registration for a literary work at the Copyright Office."/>
   <section className="panel ost-block"><ol className="ost-steps">{steps.map(([t,b],i)=><li key={t}><h3>{i+1}. {t}</h3><p>{b}</p></li>)}</ol></section>
-  <Notes title="Good to know"><ul><li>Timelines vary and processing can take months.</li><li>The cover art and illustrations are artistic works, registered separately if you want them registered too.</li><li>Fees and forms change. Always confirm on the official Copyright Office and IP India pages before you apply; this guide was checked in December 2026.</li></ul><NotAdvice/></Notes>
+  <Notes title="Good to know"><ul><li>Timelines vary and processing can take months.</li><li>The cover art and illustrations are artistic works, registered separately if you want them registered too.</li><li>Fees and forms change. Always confirm on the official Copyright Office and IP India pages before you apply; this guide was checked in January 2027.</li></ul><NotAdvice/></Notes>
   <Related skip="/tools/copyright-registration"/></main>;
 }
 

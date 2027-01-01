@@ -119,12 +119,12 @@ export function ReviewRequests(){
 /* ---------------- book fairs */
 const FAIRS:[string,string,string,string,boolean][]=[
   ['New Delhi World Book Fair','16–24 January 2027','Bharat Mandapam, New Delhi','https://nbtindia.gov.in',true],
-  ['International Kolkata Book Fair (50th edition)','22 January – 3 February 2027','Boimela Prangan, Salt Lake, Kolkata','https://ikbf2027.org',true],
+  ['International Kolkata Book Fair (50th edition)','22 January – 3 February 2027','Boimela Prangan, Central Park Mela Ground, Bidhannagar (Salt Lake), Kolkata','https://ikbf2027.org',true],
   ['Jaipur Literature Festival','Usually late January','Jaipur','https://jaipurliteraturefestival.org',false],
-  ['Chennai Book Fair (BAPASI)','Usually January','Chennai','https://bapasi.com',false],
+  ['Chennai Book Fair (BAPASI)','7–19 January 2027','Chennai','https://bapasi.com',true],
   ['Kerala Literature Festival','Usually January','Kozhikode','https://keralaliteraturefestival.com',false],
   ['Tata Literature Live!','Usually November','Mumbai','https://www.tataliteraturelive.com',false],
-  ['Bangalore Literature Festival','Usually December','Bengaluru','https://bangaloreliteraturefestival.org',false],
+  ['Bangalore Literature Festival','4–5 December 2027','Bengaluru','https://bangaloreliteraturefestival.org',true],
   ['Hyderabad Book Fair','Usually December','Hyderabad','https://www.hyderabadbookfair.com',false],
   ['Pune Book Festival','Usually December','Pune','https://www.punebookfestival.com',false],
 ];
