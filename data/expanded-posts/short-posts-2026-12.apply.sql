@@ -963,7 +963,7 @@ The calculator handles the first part directly. For the second, enter your six-d
 
 ## Example: a 208-page A5 paperback
 
-A single copy of this book printed at about ₹112.80. The price per copy falls once you order a batch, because the binding cost per book drops. At 10 copies or more it came to about ₹97.80 a copy:
+A single copy of this book printed at about ₹112.80. The price per copy falls once you order a batch, because the binding cost per book drops. From 6 copies up it came to about ₹97.80 a copy:
 
 • 10 copies: about ₹978 in printing
 
@@ -971,7 +971,7 @@ A single copy of this book printed at about ₹112.80. The price per copy falls 
 
 • 50 copies: about ₹4,890 in printing
 
-Orders above ₹999 qualify for free shipping, so the 25 and 50 copy orders would ship free, while the 10 copy order sits just under the threshold and would pay shipping. Adding one or two copies to a small order can sometimes cost less than paying for delivery; compare both before you decide.
+Orders of ₹999 or more qualify for free shipping, so the 25 and 50 copy orders would ship free, while the 10 copy order sits just under the threshold and would pay shipping. Adding one or two copies to a small order can sometimes cost less than paying for delivery; compare both before you decide.
 
 ## Thinner and thicker books
 
@@ -987,7 +987,7 @@ The thicker book costs about twice as much per copy as the thinner one and weigh
 
 Open the calculator and set your trim size, page count and quantity. Write down three results: one copy, your expected order, and double that order. Then check delivery to your PIN code. Add the handling charge if your order shows one. That gives you a realistic total for each option, and you can see where ordering a few more copies tips you over the free-shipping threshold.
 
-For example, if your 160-page book is a little cheaper per copy at 25 than at 10, and 25 copies also passes ₹999, the larger order may cost only a little more in total than the smaller one with shipping added.
+For example, if your 160-page book is a little cheaper per copy at 25 than at 10, and 25 copies also reaches ₹999, the larger order may cost only a little more in total than the smaller one with shipping added.
 
 ## Common mistakes
 
@@ -1058,7 +1058,7 @@ With print on demand, there is no need to order hundreds at once. Order what you
 
 Allow for printing and delivery. At Open Shelf Press, printing usually takes 3 to 5 working days, and delivery 7 to 9 days after that. Order well before events, with a margin for anything going wrong.
 
-Larger orders can be more economical per copy, and orders above our free-shipping threshold of ₹999 ship free. In the calculator, the per-copy printing price also drops once you order several copies together, so compare a slightly larger order against a smaller one plus shipping. Worked figures are in [author copy cost examples](/blog/author-copy-cost-examples).
+Larger orders can be more economical per copy, and orders of ₹999 or more ship free. In the calculator, the per-copy printing price also drops once you order several copies together, so compare a slightly larger order against a smaller one plus shipping. Worked figures are in [author copy cost examples](/blog/author-copy-cost-examples).
 
 If anything arrives damaged or wrong, contact us within 24 hours of delivery. Open the boxes as soon as they arrive, count the copies and check a few for printing problems before you take them to an event.
 
@@ -5224,7 +5224,7 @@ Our [documents checklist](/blog/copyright-registration-documents-checklist) goes
 
 ## Filing
 
-On copyright.gov.in she created an account, chose literary work in Form XIV, filled in the details, uploaded the PDF and paid the fee online. She received a diary number.
+On the copyright e-filing site (now on ipindia.gov.in) she created an account, chose literary work in Form XIV, filled in the details, uploaded the PDF and paid the fee online. She received a diary number.
 
 Form XIV covers one work per application. For a book, you choose the literary/dramatic category and give the title, language, author and owner details, whether the work is published, and the date and place of first publication. For this guide, she entered the paperback''s first publication date exactly as it appears on the copyright page, so the two records matched.
 
@@ -23470,14 +23470,14 @@ What if the requirements have changed?
 
 They can. Always check the current list on the official site before you file.
 
-Requirements can change. Confirm the current list on copyright.gov.in. Follow each step with our free [copyright registration walkthrough](/tools/copyright-registration). This is general information, not legal advice.'),version=version+1,updated='2026-12-29T21:34:12.449Z' WHERE id='ceea943f91e19c2ce15ba753f7f655df' AND kind='Blog' AND version=1 AND json_extract(data,'$.slug')='copyright-registration-documents-checklist';
+Requirements can change. Confirm the current list on the IP India website, ipindia.gov.in, where copyright filing has moved. Follow each step with our free [copyright registration walkthrough](/tools/copyright-registration). This is general information, not legal advice.'),version=version+1,updated='2026-12-29T21:34:12.449Z' WHERE id='ceea943f91e19c2ce15ba753f7f655df' AND kind='Blog' AND version=1 AND json_extract(data,'$.slug')='copyright-registration-documents-checklist';
 UPDATE records SET data=json_set(data,'$.body','Our free walkthrough explains copyright registration for a book in India, step by step. It is a single page you can keep open beside the official portal, so you always know what comes next, what to have ready and where the waiting periods fall.
 
 ## The nine steps
 
 • Decide whether to register
 
-• Create an account on copyright.gov.in
+• Create an account for copyright e-filing on ipindia.gov.in
 
 • Fill Form XIV for a literary work
 
